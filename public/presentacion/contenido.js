@@ -57,7 +57,7 @@ window.CONTENIDO = {
   qr: {
     url: 'https://m-carreno-herraez.github.io/open-day/movil.html',
     imagen: 'qr-movil.svg',
-    texto: 'Llévatelo en tu móvil',
+    texto: 'Más aquí',
     sub: 'Escanea con la cámara'
   },
 
