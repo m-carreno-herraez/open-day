@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" class="movil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a10">
+<meta name="description" content="IA en el laboratorio: los 8 temas del puesto, en tu móvil.">
+<title>IA en el laboratorio</title>
+<link rel="stylesheet" href="presentacion/estilos.css">
+<link rel="stylesheet" href="presentacion/movil.css">
+</head>
+<body class="m-en-menu">
+<!-- Degradados compartidos por todas las ilustraciones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gNucleo"><stop offset="0" stop-color="#A100FF" stop-opacity=".55"/><stop offset=".55" stop-color="#A100FF" stop-opacity=".12"/><stop offset="1" stop-color="#A100FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gPersona"><stop offset="0" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- Menú: los 8 temas (lo rellena app.js con presentacion/contenido.js) -->
+<main id="mMenu"></main>
+
+<!-- Un tema: animación arriba, texto debajo, botones abajo. En horizontal, la animación ocupa la pantalla. -->
+<section id="mTema">
+  <header id="mCab">
+    <button type="button" id="mVolver"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div id="mTitulo"></div>
+  </header>
+  <div id="marco">
+    <div id="stage">
+      <div id="sinWebgl"></div>
+      <div id="capaLab" class="capa"></div>
+      <div id="capa3d" class="capa"><canvas width="1920" height="1080"></canvas></div>
+      <div id="vistas"></div>
+      <div id="controles"></div>
+      <div id="ayuda" hidden></div>
+      <div id="negro"></div>
+    </div>
+  </div>
+  <div id="mCuerpo">
+    <p id="mTexto"></p>
+    <p id="mEstado"></p>
+    <p id="mLetra"></p>
+  </div>
+  <nav id="mNav">
+    <button type="button" id="mAnt" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="mPuntos"></div>
+    <button type="button" id="mSig" aria-label="Siguiente"><svg class="flecha" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="menu-ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </nav>
+  <p id="mGira"></p>
+</section>
+
+<script src="presentacion/vendor/three.min.js"></script>
+<script src="presentacion/contenido.js"></script>
+<script src="presentacion/nucleo.js"></script>
+<script src="presentacion/iconos.js"></script>
+<script src="presentacion/lab-svg.js"></script>
+<script src="presentacion/lab-motor.js"></script>
+<script src="presentacion/real3d.js"></script>
+<script src="presentacion/escaparate.js"></script>
+<script src="presentacion/temas.js"></script>
+<script src="presentacion/app.js"></script>
+</body>
+</html>

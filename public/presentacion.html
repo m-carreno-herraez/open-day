@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA en el laboratorio · Puesto</title>
+<link rel="stylesheet" href="presentacion/estilos.css">
+</head>
+<body>
+<!-- Degradados compartidos por todas las ilustraciones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gNucleo"><stop offset="0" stop-color="#A100FF" stop-opacity=".55"/><stop offset=".55" stop-color="#A100FF" stop-opacity=".12"/><stop offset="1" stop-color="#A100FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gPersona"><stop offset="0" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="sinWebgl"></div>
+  <div id="capaLab" class="capa"></div>
+  <div id="capa3d" class="capa"><canvas width="1920" height="1080"></canvas></div>
+  <div id="vistas"></div>
+  <div id="controles">
+    <button type="button" data-a="ant" title="Anterior (←)"><svg viewBox="0 0 40 40"><path d="M25 8 L13 20 L25 32"/></svg></button>
+    <button type="button" data-a="menu" title="Menú (Esc)"><svg viewBox="0 0 40 40"><path d="M8 11 h24 M8 20 h24 M8 29 h24"/></svg></button>
+    <button type="button" data-a="sig" title="Siguiente (→)"><svg viewBox="0 0 40 40"><path d="M15 8 L27 20 L15 32"/></svg></button>
+    <button type="button" data-a="esc" title="Escaparate (E)"><svg viewBox="0 0 40 40"><path d="M30 14 a12 12 0 1 0 2 10 M30 6 v8 h-8"/></svg></button>
+  </div>
+  <div id="ayuda" hidden></div>
+  <div id="negro"></div>
+</div>
+
+<script src="presentacion/vendor/three.min.js"></script>
+<script src="presentacion/contenido.js"></script>
+<script src="presentacion/nucleo.js"></script>
+<script src="presentacion/iconos.js"></script>
+<script src="presentacion/lab-svg.js"></script>
+<script src="presentacion/lab-motor.js"></script>
+<script src="presentacion/real3d.js"></script>
+<script src="presentacion/escaparate.js"></script>
+<script src="presentacion/temas.js"></script>
+<script src="presentacion/app.js"></script>
+</body>
+</html>

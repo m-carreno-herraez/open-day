@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentador · Puesto IA</title>
+<style>
+  :root { --bg: #0f0d14; --panel: #18151f; --line: #2c2838; --ink: #f4f1f8; --muted: #a39cb3; --acc: #A100FF; --acc-t: #c27cff; --ok: #2fe3a2; --err: #ff5a67; --amber: #ffb020;
+    --font: "Graphik", "Graphik Web", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; }
+  body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 18px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #131019; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 700; }
+  .pill { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #2a2436; color: var(--muted); }
+  .pill.ok { background: #0f2c24; color: var(--ok); } .pill.mal { background: #3a1218; color: #ff8a95; } .pill.negro { background: #000; color: #fff; border: 1px solid #555; }
+  .esp { flex: 1; }
+  #reloj { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 18px; padding: 18px 20px; align-items: start; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+  h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  #ahora { font-size: 28px; font-weight: 800; line-height: 1.15; }
+  #ahora small { display: block; font-size: 15px; font-weight: 600; color: var(--acc-t); margin-top: 6px; }
+  .texto { font-size: 21px; font-weight: 650; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #221d2c; border-left: 4px solid var(--acc); }
+  .texto.sig { background: transparent; border-left-color: #4a4459; color: var(--muted); font-weight: 600; font-size: 18px; }
+  .texto:empty { display: none; }
+  ol.notas { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.45; }
+  ol.notas li { margin-bottom: 8px; }
+  .faq { border-top: 1px solid var(--line); padding: 10px 0; }
+  .faq:first-of-type { border-top: 0; padding-top: 0; }
+  .faq b { display: block; font-size: 16px; color: var(--acc-t); margin-bottom: 3px; }
+  .faq span { font-size: 16px; line-height: 1.4; }
+  .botones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  button { font: inherit; font-weight: 700; color: var(--ink); background: #221d2c; border: 1px solid #3a3448; border-radius: 12px; padding: 11px 12px; cursor: pointer; text-align: left; display: flex; gap: 10px; align-items: center; }
+  button:hover { border-color: var(--acc); background: #2a1a3a; }
+  button.on { background: #3a1060; border-color: var(--acc); }
+  button .k { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 7px; background: #0f0d14; color: var(--acc-t); font-size: 14px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .nav button { justify-content: center; font-size: 20px; padding: 16px; }
+  .nav button.grande { background: var(--acc); border-color: var(--acc); }
+  .fila3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .fila3 button { justify-content: center; }
+  #fallos button { width: 100%; margin-bottom: 6px; font-size: 15px; }
+  #fallos button:disabled { opacity: .4; cursor: default; }
+  #fallos button.armado { border-color: var(--err); color: #ff8a95; }
+  #fallos .liberar { background: var(--err); border-color: var(--err); color: #fff; justify-content: center; font-size: 18px; }
+  #fallos p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .aviso { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 8px 0 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Presentador</h1>
+  <span id="conexion" class="pill mal">Sin conexión con la pantalla grande</span>
+  <span id="idle" class="pill"></span>
+  <span id="negroEst" class="pill negro" hidden>Pantalla en negro</span>
+  <span class="esp"></span>
+  <span id="reloj"></span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Ahora en pantalla</h2>
+      <div id="ahora">—</div>
+      <div id="texto" class="texto"></div>
+      <div id="sigTexto" class="texto sig"></div>
+    </section>
+    <section>
+      <h2>Qué contar</h2>
+      <ol id="notas" class="notas"></ol>
+    </section>
+    <section>
+      <h2>Preguntas probables</h2>
+      <div id="faq"></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Control</h2>
+      <div class="nav"><button type="button" data-cmd="ant">← Anterior</button><button type="button" class="grande" data-cmd="sig">Siguiente →</button></div>
+      <div class="fila3" style="margin-bottom:12px"><button type="button" data-cmd="menu"><span class="k">Esc</span>Menú</button><button type="button" data-cmd="escaparate"><span class="k">E</span>Escaparate</button><button type="button" data-cmd="negro"><span class="k">B</span>Negro</button></div>
+      <div class="botones" id="temas"></div>
+    </section>
+    <section id="secFallos" hidden>
+      <h2>Fallos en directo (tema 5)</h2>
+      <div id="fallos"></div>
+    </section>
+    <p class="aviso">Las teclas también funcionan en esta ventana (1-8, flechas, Esc, E, B). Si se pierde la conexión, pulsa P en la pantalla grande para volver a abrir esta vista.</p>
+  </div>
+</main>
+<script src="presentacion/contenido.js"></script>
+<script>
+(function () {
+  'use strict';
+  const C = window.CONTENIDO;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const canal = ('BroadcastChannel' in window) ? (() => { try { return new BroadcastChannel('puesto-ia'); } catch (e) { return null; } })() : null;
+  let ultimo = 0, estado = null;
+
+  $('temas').innerHTML = C.temas.map((t, i) => `<button type="button" data-tema="${i}"><span class="k">${t.tecla}</span>${esc(t.corto)}</button>`).join('');
+
+  function enviar(msg) {
+    msg.app = 'puesto';
+    msg.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    /* Un solo camino: la ventana que abrió esta vista; si no hay, el canal compartido. */
+    try { if (window.opener && !window.opener.closed) { window.opener.postMessage(msg, '*'); return true; } } catch (e) { /* sin ventana */ }
+    try { if (canal) { canal.postMessage(msg); return true; } } catch (e) { /* sin canal */ }
+    return false;
+  }
+  const cmd = (c, extra) => enviar(Object.assign({ tipo: 'cmd', cmd: c }, extra || {}));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.cmd) cmd(b.dataset.cmd);
+    else if (b.dataset.tema) cmd('tema', { n: +b.dataset.tema });
+    else if (b.dataset.fallo) cmd('fallo', { dev: b.dataset.fallo });
+  });
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const k = e.key;
+    if (/^[1-8]$/.test(k)) cmd('tema', { n: +k - 1 });
+    else if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); cmd('sig'); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); cmd('ant'); }
+    else if (k === 'Escape') cmd('menu');
+    else if (k === 'e' || k === 'E') cmd('escaparate');
+    else if (k === 'b' || k === 'B' || k === '.') cmd('negro');
+  });
+
+  function pintar(s) {
+    estado = s;
+    const enTema = s.modo === 'tema' && s.tema >= 0, def = enTema ? C.temas[s.tema] : null;
+    if (s.modo === 'escaparate') $('ahora').innerHTML = `Escaparate<small>Diapositiva ${s.postal + 1}: ${esc(s.postalNombre)}${s.manual ? ' · a mano (→ / ←)' : ''}</small>`;
+    else if (s.modo === 'menu') $('ahora').innerHTML = 'Menú de temas<small>El visitante elige; pulsa el número.</small>';
+    else $('ahora').innerHTML = `${def.tecla} · ${esc(def.titulo)}<small>${def.pasos.length > 1 ? `Paso ${s.paso + 1} de ${s.pasos}` : 'Un solo paso'}</small>`;
+    $('texto').textContent = enTema ? (s.texto || '') : '';
+    $('sigTexto').textContent = enTema && def.pasos.length > 1 ? 'Siguiente: ' + s.siguiente : '';
+    const notas = enTema ? def.notas : s.modo === 'escaparate' ? C.escaparateNotas : ['Invita al visitante a señalar el tema que le interese.', 'El caso real (4) y el laboratorio en acción (5) son los que más impresionan.', 'Si no hay nadie, pulsa E para volver al escaparate.'];
+    $('notas').innerHTML = notas.map(n => `<li>${esc(n)}</li>`).join('');
+    const faq = enTema ? def.preguntas : [];
+    $('faq').innerHTML = faq.length ? faq.map(q => `<div class="faq"><b>${esc(q.p)}</b><span>${esc(q.r)}</span></div>`).join('') : '<span style="color:var(--muted)">Abre un tema para ver sus preguntas.</span>';
+    document.querySelectorAll('#temas button').forEach(b => b.classList.toggle('on', enTema && +b.dataset.tema === s.tema));
+    $('idle').textContent = s.restante == null ? (s.ocupado ? 'Inactividad en pausa' : 'Escaparate en marcha') : `Vuelve al escaparate en ${s.restante} s`;
+    $('negroEst').hidden = !s.negro;
+    const lab = s.lab && s.lab.fallos;
+    $('secFallos').hidden = !lab;
+    if (lab) {
+      const nombres = C.lab.nombres, F = C.lab.fallos;
+      let h = '';
+      if (s.lab.esperaPersona) h += `<button type="button" class="liberar" data-fallo="brazo">Liberar la parada de emergencia</button>`;
+      if (s.lab.fase !== 'corriendo') h += `<p>${s.lab.fase === 'resultado' ? 'Resultado en pantalla: pulsa «Siguiente» para aprobarlo.' : 'Aprobado. Vuelve al menú.'}</p>`;
+      h += lab.map(f => `<button type="button" data-fallo="${f.dev}" ${f.ok ? '' : 'disabled'} class="${f.armed ? 'armado' : ''}">${esc(nombres[f.dev])}: ${esc(F[f.dev].boton.charAt(0).toLowerCase() + F[f.dev].boton.slice(1))}${f.armed ? ' (provocado)' : f.done ? ' (ya terminó)' : f.alert ? ' (resolviendo)' : ''}</button>`).join('');
+      $('fallos').innerHTML = h;
+    }
+  }
+  function recibir(d) {
+    if (!d || typeof d !== 'object' || d.app !== 'puesto' || d.tipo !== 'estado') return;
+    ultimo = Date.now();
+    pintar(d);
+  }
+  addEventListener('message', e => recibir(e.data));
+  if (canal) canal.onmessage = e => recibir(e.data);
+
+  /* Latido: saluda a la pantalla grande y comprueba la conexión. */
+  function latido() {
+    enviar({ tipo: 'hola' });
+    const vivo = Date.now() - ultimo < 4000;
+    const c = $('conexion');
+    c.className = 'pill ' + (vivo ? 'ok' : 'mal');
+    c.textContent = vivo ? 'Conectado a la pantalla grande' : 'Sin conexión con la pantalla grande';
+    $('reloj').textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  }
+  latido();
+  setInterval(latido, 2000);
+  pintar({ modo: 'menu', tema: -1, paso: 0, pasos: 0, restante: null });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "laboratorio-autonomo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo interactiva de un laboratorio de control de calidad coordinado por un agente de IA",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" }
+}
