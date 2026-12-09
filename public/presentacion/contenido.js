@@ -55,7 +55,7 @@ window.CONTENIDO = {
     /* Diapositiva 5 · datos reales (sobre la escena 3D del laboratorio).
        antes: se tacha · despues: la cifra grande · desde/hasta: cuenta animada · socio: la fuente */
     cifras: {
-      titulo: 'La IA ya está cambiando la ciencia',
+      titulo: 'El MHS ya está cambiando la ciencia',
       subtitulo: 'Datos publicados',
       golpes: [
         { desde: 0, hasta: 90, etiqueta: 'de los fármacos que llegan a ensayos clínicos nunca se aprueban', socio: 'Sun et al., Acta Pharmaceutica Sinica B (2022)' },
