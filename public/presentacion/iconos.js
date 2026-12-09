@@ -97,7 +97,8 @@
     `<g class="idi idi-4"><path d="M-64 6 c10 -26 20 26 30 0 s20 26 30 0 s20 -26 30 0 s20 26 30 0"/></g>`,
     `<g class="idi idi-5"><path d="M-60 -12 h22 v24 h-22z M-26 12 l12 -24 l12 24 M14 -12 v24 M14 0 h18 M44 -12 l20 24 M64 -12 l-20 24"/></g>`
   ];
-  const UNIFICADO = `<g class="idi idi-u"><rect x="-58" y="-14" width="28" height="28" rx="8"/><rect x="-14" y="-14" width="28" height="28" rx="8"/><rect x="30" y="-14" width="28" height="28" rx="8"/></g>`;
+  /* Idioma común: un garabato morado, como una escritura que no se puede leer */
+  const UNIFICADO = `<g class="idi idi-u" transform="translate(26 -5) scale(1.22)"><path pathLength="100" d="M-68 6 c4 -16 12 -20 14 -8 c2 10 -6 14 -2 2 c4 -12 12 -12 12 0 c0 10 6 10 10 -2 c3 -10 10 -12 10 -2 c0 6 -4 10 -2 4 c6 -16 16 -18 14 -2 c-1 8 6 8 10 -2 c4 -10 12 -10 10 2 c-1 8 6 6 8 -4 c2 -8 8 -10 10 -4"/><path pathLength="100" d="M-58 20 h22 M-10 20 h34"/></g>`;
   function bocadillo(cx, cy, idioma, extra) {
     return `<g class="bocadillo ${extra || ''}" transform="translate(${cx} ${cy})">
       <g class="bc-in"><path class="bc-forma" d="M-96 -46 h192 a18 18 0 0 1 18 18 v56 a18 18 0 0 1 -18 18 h-80 l-16 22 l-16 -22 h-80 a18 18 0 0 1 -18 -18 v-56 a18 18 0 0 1 18 -18z"/>

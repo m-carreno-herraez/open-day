@@ -19,13 +19,12 @@
   /* ---------- 1 · Gancho ---------- */
   function gancho(root, sc, api) {
     const maqs = ['balanza', 'centrifuga', 'pipeteador', 'camara', 'brazo'];
-    const xs = [350, 655, 960, 1265, 1570];
+    const xs = [350, 655, 960, 1265, 1570], BY = 716, BTOP = BY - 46;
     root.innerHTML = `<svg class="lleno" viewBox="0 0 1920 1080">
         <g class="cables"></g>
-        ${maqs.map((m, i) => `<g class="slot foto oculto" transform="translate(${xs[i]} 885)"><g class="foto-in" style="animation-delay:-${(i * .45).toFixed(2)}s">
-          <rect class="foto-fondo" x="-120" y="-120" width="240" height="240" rx="34"/>
-          <image href="img/maquinas/${m}.png" x="-104" y="-104" width="208" height="208" preserveAspectRatio="xMidYMid meet"/></g></g>`).join('')}
-        ${maqs.map((m, i) => ICO.bocadillo(xs[i], 668, i, 'oculto')).join('')}
+        ${maqs.map((m, i) => `<g class="slot foto oculto" transform="translate(${xs[i]} 895)"><g class="foto-in" style="animation-delay:-${(i * .45).toFixed(2)}s">
+          <image href="img/maquinas/${m}.png" x="-115" y="-115" width="230" height="230" preserveAspectRatio="xMidYMid meet"/></g></g>`).join('')}
+        ${maqs.map((m, i) => ICO.bocadillo(xs[i], BY, i, 'oculto')).join('')}
         <circle class="ola-grande" cx="960" cy="530" r="1150"/>
         ${ICO.nucleo(960, 530, 50, 'oculto')}
         <g class="pulsos"></g>
@@ -46,7 +45,7 @@
       nuc.classList.remove('oculto'); nuc.classList.add('emite');
       await sc.wait(700);
       ola.classList.add('va');
-      xs.forEach(x => gCables.appendChild(svgEl('path', { class: 'cable dibuja', d: curvaD([960, 580], [x, 620], { alto: -10 }) })));
+      xs.forEach(x => gCables.appendChild(svgEl('path', { class: 'cable dibuja', d: curvaD([960, 580], [x, BTOP], { alto: -10 }) })));
       await sc.wait(500);
       const orden = [2, 1, 3, 0, 4];
       for (const i of orden) { bocas[i].classList.add('uni'); slots[i].classList.add('luz'); await sc.wait(150); }
@@ -54,7 +53,7 @@
       for (const i of orden) { slots[i].classList.add('activa'); await sc.wait(120); }
       for (;;) {
         const i = Math.floor(Math.random() * 5);
-        pulso(sc, gPul, [960, 580], [xs[i], 620], { alto: -10, dur: 600 }).then(() => pulso(sc, gPul, [xs[i], 620], [960, 580], { alto: -10, dur: 600, vuelta: true }));
+        pulso(sc, gPul, [960, 580], [xs[i], BTOP], { alto: -10, dur: 600 }).then(() => pulso(sc, gPul, [xs[i], BTOP], [960, 580], { alto: -10, dur: 600, vuelta: true }));
         await sc.wait(420);
       }
     });
