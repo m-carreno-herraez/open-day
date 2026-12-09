@@ -28,7 +28,6 @@ window.CONTENIDO = {
       morado: [5, 6, 7, 8],          /* «10 a 15 años» */
       /* fases aproximadas [nombre, años]; la línea dura la suma */
       fases: [['Descubrimiento', 4], ['Preclínica', 2], ['Ensayos clínicos', 7], ['Aprobación', 2]],
-      rango: [10, 15], rangoTexto: 'de 10 a 15 años',
       meta: 'Pacientes'
     },
 

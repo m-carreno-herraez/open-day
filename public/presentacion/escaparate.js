@@ -117,7 +117,6 @@
     const xa = v => X0 + (X1 - X0) * v / total;
     let acc = 0;
     const segs = P.fases.map(([n, d]) => { const g = { n, a: acc, b: acc + d }; acc += d; return g; });
-    const [r0, r1] = P.rango || [0, total];
     let ticks = '';
     for (let k = 0; k <= total; k++) {
       ticks += `<line class="lt-tick" x1="${xa(k)}" x2="${xa(k)}" y1="${Y + 18}" y2="${Y + (k % 5 ? 28 : 38)}"/>`;
@@ -131,7 +130,6 @@
           ${ticks}
           ${segs.map(g => `<text class="lt-fase" x="${(xa(g.a) + xa(g.b)) / 2}" y="${Y + 82}" text-anchor="middle">${g.n}</text>`).join('')}
         </g>
-        <g class="lt-rango oculto"><path d="M${xa(r0)} ${Y - 46} v-18 H${xa(r1)} v18"/><text x="${(xa(r0) + xa(r1)) / 2}" y="${Y - 84}" text-anchor="middle">${P.rangoTexto || ''}</text></g>
         <g class="lt-meta oculto">${ICO.persona(X1 + 130, Y - 6, .5)}<text class="lt-fase on" x="${X1 + 130}" y="${Y + 82}" text-anchor="middle">${P.meta || ''}</text></g>
         <g class="lt-cursor oculto" transform="translate(${X0} ${Y})"><circle r="19"/><text class="lt-cuenta" y="-46" text-anchor="middle">0</text></g>
       </svg>`;
@@ -140,7 +138,7 @@
     const linea = root.querySelector('.lt-linea'), relleno = root.querySelector('.lt-relleno');
     const cursor = root.querySelector('.lt-cursor'), cuenta = root.querySelector('.lt-cuenta');
     const fases = Array.from(root.querySelectorAll('.lt-linea .lt-fase'));
-    const rango = root.querySelector('.lt-rango'), meta = root.querySelector('.lt-meta');
+    const meta = root.querySelector('.lt-meta');
     const st = { v: 0 };
     const put = () => {
       const x = xa(st.v);
@@ -161,10 +159,7 @@
       cursor.classList.remove('oculto'); put();
       await tween(sc, st, { v: total }, 9000, ease.inOut, put);
       meta.classList.remove('oculto'); meta.classList.add('llega');
-      await sc.wait(500);
-      cuenta.classList.add('oculto');
-      rango.classList.remove('oculto');
-      await sc.wait(4200);
+      await sc.wait(4700);
       api.fin();
     });
   }
