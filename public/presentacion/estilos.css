@@ -376,7 +376,7 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .vista.in .menu-qr { opacity: 1; }
 .menu-qr .txt { width: 300px; text-align: right; font-size: 38px; font-weight: 700; line-height: 1.15; color: #e2c3ff; }
 .menu-qr .txt small { display: block; margin-top: 10px; font-size: 24px; font-weight: 600; color: var(--muted); }
-.menu-qr img { width: 250px; height: 250px; padding: 14px; border-radius: 24px; background: #fff; display: block; }
+.menu-qr img { width: 250px; height: 250px; display: block; }
 .mi .mi-l, .mi .mi-l2 { fill: none; stroke: #d9d3e5; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .mi .mi-l2 { stroke: #8fa8ff; }
 .mi .mi-f { fill: #d9d3e5; }
@@ -507,7 +507,7 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .contacto { position: absolute; inset: 0; }
 .contacto .mensaje { position: absolute; left: 140px; top: 220px; width: 1060px; font-size: 64px; font-weight: 650; line-height: 1.2; }
 .contacto .mensaje.pendiente { border: 4px dashed #6a5486; border-radius: 30px; padding: 40px 46px; color: #c9b8e0; font-size: 54px; }
-.contacto .qr { position: absolute; right: 140px; top: 220px; width: 420px; height: 420px; border-radius: 30px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.contacto .qr { position: absolute; right: 140px; top: 220px; width: 420px; height: 420px; border-radius: 30px; background: transparent; display: grid; place-items: center; overflow: hidden; }
 .contacto .qr img { width: 100%; height: 100%; object-fit: contain; }
 .contacto .qr.vacio { background: transparent; border: 4px dashed #4a4459; color: #6f6a7d; font-size: 60px; font-weight: 800; }
 .contacto .dato { position: absolute; right: 140px; top: 670px; width: 420px; text-align: center; font-size: 40px; font-weight: 650; color: var(--muted); }
@@ -522,7 +522,7 @@ body.esc-manual #indice { opacity: 1; }
 /* ---------- QR fijo en la esquina ---------- */
 #qrEsquina { position: absolute; right: 36px; bottom: 34px; width: 176px; z-index: 18; text-align: center; pointer-events: none; transition: opacity .5s ease; }
 #qrEsquina span { display: block; margin-bottom: 10px; font-size: 22px; font-weight: 700; line-height: 1.15; color: #e2c3ff; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
-#qrEsquina img { display: block; width: 176px; height: 176px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+#qrEsquina img { display: block; width: 176px; height: 176px; }
 body.sin-qr #qrEsquina { opacity: 0; }
 /* lo que va abajo a la derecha deja sitio al QR */
 body.con-qr .rotulo, body.con-qr .letra { right: 290px; }
