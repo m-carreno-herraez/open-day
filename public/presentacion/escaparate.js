@@ -82,28 +82,30 @@
     encajarTodo(root);
     const [tit, pil] = root.querySelectorAll('.postal-bloque > div');
     const golpes = root.querySelectorAll('.cifra-golpe'), tres = root.querySelector('.tres');
-    sc.after(18000, api.fin);
+    sc.after(60000, api.fin);   /* por si acaso: normalmente acaba sola tras el resumen */
     sc.run(async () => {
       await sc.wait(300); on(tit); await sc.wait(400); on(pil);
-      await sc.wait(1600); on(tit, false); on(pil, false);
+      await sc.wait(3800); on(tit, false); on(pil, false);
       for (let i = 0; i < 3; i++) {
         const g = golpes[i], ant = g.querySelector('.antes'), des = g.querySelector('.despues');
-        await sc.wait(450);
+        await sc.wait(600);
         on(g);
         if (ant) {
-          await sc.wait(700); ant.classList.add('tachado');
-          await sc.wait(500); on(des);
+          await sc.wait(1100); ant.classList.add('tachado');
+          await sc.wait(800); on(des);
         } else if (numerica(G[i])) {
           on(des);
           const d = G[i].hasta % 1 ? 1 : 0;
           await contar(sc, des, G[i].desde, G[i].hasta, 2200, v => numES(v, v >= G[i].hasta - .05 ? d : 0) + ' %');
         } else on(des);
-        await sc.wait(i === 2 ? 1300 : 2700);
+        await sc.wait(6000);   /* tiempo para leer cada cifra */
         on(g, false);
       }
       await sc.wait(500);
       api.capa3d({ dim: .68 });
       on(tres);
+      await sc.wait(9000);    /* tiempo para leer el resumen */
+      api.fin();
     });
   }
 
