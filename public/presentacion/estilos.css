@@ -232,6 +232,28 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .lab-ico.on .li-l { stroke: #f1e0ff; }
 .lab-ico.on .li-liq { fill: var(--acc-t); }
 
+/* ---------- Escaparate 3 · laboratorio visto desde arriba ---------- */
+.lab-txt.fallo { color: #ff7883; }
+.lab-txt.ok { color: #5ff2c0; }
+.planta .pl-sala { fill: #100e16; stroke: #2a2534; stroke-width: 3; }
+.planta .pl-mesa { fill: #15121c; stroke: #2e2939; stroke-width: 3; }
+.planta .pl-cable { fill: none; stroke: #3a3547; stroke-width: 3; stroke-dasharray: 8 12; opacity: 0; transition: opacity .8s; }
+.planta .pl-cable.on { opacity: 1; animation: flujo 1.2s linear infinite; }
+.planta .pl-puesto, .planta .pl-nombre, .planta .pl-muestra { transition: opacity .5s ease; }
+.planta .pl-base { fill: #1b1823; stroke: #4a4459; stroke-width: 4; transition: stroke .4s, fill .4s, filter .4s; }
+.planta .pl-ico * { fill: none; stroke: #8d879c; stroke-width: 4; stroke-linecap: round; transition: stroke .4s, fill .4s; }
+.planta .pl-ico .pz { fill: #8d879c; stroke: none; }
+.planta .pl-ico .rotor { transform-box: view-box; transform-origin: 0 0; }
+.planta .pl-nombre { font: 650 30px var(--font); fill: #8d879c; }
+.planta .pl-puesto.activa .pl-base { stroke: var(--acc); fill: #22102f; filter: drop-shadow(0 0 22px rgba(161,0,255,.65)); }
+.planta .pl-puesto.activa .pl-ico * { stroke: #f1e0ff; }
+.planta .pl-puesto.activa .pl-ico .pz { fill: #f1e0ff; }
+.planta .pl-puesto.activa .rotor { animation: giro .6s linear infinite; }
+.planta .pl-puesto.hecho .pl-base { stroke: #2b8f6e; }
+.planta .pl-puesto.mal .pl-base { stroke: var(--err); fill: #2a0f16; filter: drop-shadow(0 0 26px rgba(255,77,94,.8)); animation: latidoRojo .6s ease-in-out infinite; }
+.planta .pl-puesto.bien .pl-base { stroke: var(--ok); fill: #0f2a22; filter: drop-shadow(0 0 22px rgba(47,227,162,.6)); }
+.planta .pl-muestra { fill: #e3b8ff; filter: drop-shadow(0 0 14px var(--acc)); }
+
 /* ---------- Franja y etiquetas del laboratorio ---------- */
 .franja { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 140px 70px; background: linear-gradient(180deg, transparent, rgba(8,6,14,.82) 42%, rgba(8,6,14,.94)); z-index: 4; pointer-events: none; }
 .franja .txt { font-size: 76px; font-weight: 750; letter-spacing: -.02em; line-height: 1.08; display: flex; align-items: center; gap: 30px; transition: color .3s; min-height: 82px; }
@@ -448,6 +470,16 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 body.esc-manual #indice { opacity: 1; }
 #indice i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.28); transition: background .3s, transform .3s; }
 #indice i.on { background: var(--acc); transform: scale(1.3); }
+
+/* ---------- QR fijo en la esquina ---------- */
+#qrEsquina { position: absolute; right: 36px; bottom: 34px; width: 176px; z-index: 18; text-align: center; pointer-events: none; transition: opacity .5s ease; }
+#qrEsquina span { display: block; margin-bottom: 10px; font-size: 22px; font-weight: 700; line-height: 1.15; color: #e2c3ff; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+#qrEsquina img { display: block; width: 176px; height: 176px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+body.sin-qr #qrEsquina { opacity: 0; }
+/* lo que va abajo a la derecha deja sitio al QR */
+body.con-qr .rotulo, body.con-qr .letra { right: 290px; }
+body.con-qr .franja { padding-right: 290px; }
+body.con-qr #controles { right: 250px; }
 
 /* ---------- Controles de ratón, negro y ayuda ---------- */
 #controles { position: absolute; right: 36px; bottom: 30px; display: flex; gap: 14px; z-index: 20; opacity: 0; transition: opacity .4s; pointer-events: none; }

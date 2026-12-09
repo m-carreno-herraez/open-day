@@ -19,7 +19,7 @@
   /* ---------- 1 · Gancho ---------- */
   function gancho(root, sc, api) {
     const maqs = ['balanza', 'centrifuga', 'pipeteador', 'camara', 'brazo'];
-    const xs = [290, 625, 960, 1295, 1630];
+    const xs = [350, 655, 960, 1265, 1570];
     root.innerHTML = `<svg class="lleno" viewBox="0 0 1920 1080">
         <g class="cables"></g>
         ${maqs.map((m, i) => ICO.maquina(m, xs[i] - 120, 770, 1, 'oculto')).join('')}
@@ -103,39 +103,79 @@
     });
   }
 
-  /* ---------- 3 · El laboratorio trabaja solo ---------- */
+  /* ---------- 3 · El laboratorio trabaja solo (visto desde arriba) ----------
+     Planta sencilla: cinco puestos en la mesa, el agente en el centro y una
+     muestra que va de puesto en puesto. En una vuelta falla un puesto y el
+     agente lo corrige. El texto grande de arriba cuenta cada momento. */
+  const PUESTOS = [
+    { k: 'entrada', ico: '<rect x="-46" y="-20" width="92" height="40" rx="10"/><circle cx="-24" cy="0" r="9"/><circle cx="0" cy="0" r="9"/><circle cx="24" cy="0" r="9"/>' },
+    { k: 'balanza', ico: '<rect x="-38" y="-38" width="76" height="76" rx="12"/><circle r="22"/>' },
+    { k: 'pipeteador', ico: '<rect x="-50" y="-34" width="100" height="68" rx="10"/>' + [-30, -10, 10, 30].map(x => [-16, 0, 16].map(y => `<circle class="pz" cx="${x}" cy="${y}" r="5"/>`).join('')).join('') },
+    { k: 'centrifuga', ico: '<circle r="44"/><g class="rotor">' + [0, 60, 120, 180, 240, 300].map(g => `<circle class="pz" cx="${(28 * Math.cos(g * Math.PI / 180)).toFixed(1)}" cy="${(28 * Math.sin(g * Math.PI / 180)).toFixed(1)}" r="7"/>`).join('') + '</g>' },
+    { k: 'hplc', ico: '<rect x="-50" y="-36" width="100" height="72" rx="10"/><path d="M-34 -14 h68 M-34 0 h68 M-34 14 h40"/>' }
+  ];
   let vuelta = 0;
   function laboratorio(root, sc, api) {
-    const claves = ['centrifuga', 'balanza', 'hplc'];
-    const k = claves[vuelta++ % claves.length];
-    root.innerHTML = `<div class="franja"><div class="txt"><i></i><span></span></div></div>
-      <div class="etq"></div><div class="aviso">${L.aviso}</div>`;
-    const franja = root.querySelector('.franja'), txt = franja.querySelector('span'), etq = root.querySelector('.etq');
-    let activa = null;
-    const decir = (t, cls) => { franja.className = 'franja ' + (cls || ''); txt.textContent = t; };
-    Lab.reset();
-    const box = Lab.miniBox(k);
-    Lab.camTo(box);
-    Lab.camDrift([box[0] + 40, box[1] + 22, box[2] - 80, box[3] - 45], 24000);
-    Lab.setHooks({
-      activa(dev, v) { if (v) { activa = dev; etq.textContent = L.nombres[dev]; on(etq); } else if (activa === dev) { activa = null; on(etq, false); } },
-      fallo(dev, fase) {
-        if (fase === 'detecta') { decir(L.fallos[dev].detecta, 'fallo'); etq.classList.add('fallo'); }
-        else if (fase === 'corrige') decir(C.laboratorio.detecta);
-        else if (fase === 'resuelto') { decir(C.laboratorio.fin, 'ok'); etq.classList.remove('fallo'); }
-      },
-      frame() {
-        if (!activa) return;
-        const p = Lab.ancla(activa);
-        if (p) { etq.style.left = p[0] + 'px'; etq.style.top = (p[1] - 14) + 'px'; }
-      }
-    });
-    sc.add(() => Lab.setHooks({}));
-    api.capa('lab');
-    decir(C.laboratorio.inicio);
-    sc.after(32000, api.fin);
+    const xs = [354, 622, 890, 1158, 1426], Y = 640, core = [890, 900];
+    const fallo = [3, 1, 4][vuelta++ % 3];
+    root.innerHTML = `<div class="postal-texto t-xl lab-txt" data-alto="300" style="top:96px"></div>
+      <svg class="lleno planta" viewBox="0 0 1920 1080">
+        <rect class="pl-sala" x="140" y="470" width="1500" height="560" rx="44"/>
+        <rect class="pl-mesa" x="220" y="545" width="1340" height="190" rx="28"/>
+        <g class="pl-cables">${xs.map(x => `<path class="pl-cable" d="${curvaD(core, [x, Y + 132], { alto: 40 })}"/>`).join('')}</g>
+        ${PUESTOS.map((p, i) => `<g class="pl-puesto oculto" transform="translate(${xs[i]} ${Y})"><rect class="pl-base" x="-72" y="-72" width="144" height="144" rx="26"/><g class="pl-ico">${p.ico}</g></g>`).join('')}
+        ${PUESTOS.map((p, i) => `<text class="pl-nombre oculto" x="${xs[i]}" y="${Y + 112}" text-anchor="middle">${L.nombres[p.k]}</text>`).join('')}
+        <circle class="pl-muestra oculto" r="15" cx="${xs[0] - 130}" cy="${Y}"/>
+        ${ICO.nucleo(core[0], core[1], 44, 'pl-nuc oculto')}
+        <g class="pulsos"></g>
+      </svg>`;
+    const txt = root.querySelector('.lab-txt');
+    const puestos = Array.from(root.querySelectorAll('.pl-puesto')), nombres = Array.from(root.querySelectorAll('.pl-nombre'));
+    const muestra = root.querySelector('.pl-muestra'), nuc = root.querySelector('.pl-nuc');
+    const cables = Array.from(root.querySelectorAll('.pl-cable')), gP = root.querySelector('.pulsos');
+    const m = { x: xs[0] - 130 };
+    const putM = () => muestra.setAttribute('cx', m.x.toFixed(1));
+    async function decir(t, cls) {
+      txt.classList.add('sale', 'off');
+      await sc.wait(350);
+      txt.className = 'postal-texto t-xl lab-txt sale off ' + (cls || '');
+      txt.textContent = t;
+      N.encajar(txt);
+      void txt.offsetWidth;
+      txt.classList.remove('off');
+    }
+    txt.textContent = C.laboratorio.inicio;
+    N.encajar(txt);
+    txt.classList.add('sale', 'off');
+    sc.after(40000, api.fin);
     sc.run(async () => {
-      await Lab.mini(sc, k);
+      await sc.wait(200); txt.classList.remove('off');
+      await sc.wait(500);
+      for (let i = 0; i < 5; i++) { puestos[i].classList.remove('oculto'); nombres[i].classList.remove('oculto'); await sc.wait(120); }
+      nuc.classList.remove('oculto'); nuc.classList.add('emite');
+      cables.forEach(cb => cb.classList.add('on'));
+      await sc.wait(500);
+      muestra.classList.remove('oculto');
+      for (let i = 0; i < 5; i++) {
+        const p = puestos[i];
+        await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 520 });
+        await tween(sc, m, { x: xs[i] }, 700, ease.inOut, putM);
+        p.classList.add('activa');
+        if (i === fallo) {
+          await sc.wait(700);
+          p.classList.add('mal'); nuc.classList.add('piensa');
+          await decir(C.laboratorio.detecta, 'fallo');
+          await sc.wait(1200);
+          for (let k = 0; k < 3; k++) { await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 420 }); }
+          p.classList.remove('mal'); p.classList.add('bien'); nuc.classList.remove('piensa');
+          await decir(C.laboratorio.fin, 'ok');
+          await sc.wait(1600);
+        } else await sc.wait(1100);
+        pulso(sc, gP, [xs[i], Y + 132], core, { alto: 40, dur: 520, vuelta: true });
+        p.classList.remove('activa'); p.classList.add('hecho');
+      }
+      await tween(sc, m, { x: xs[4] + 130 }, 700, ease.inOut, putM);
+      muestra.classList.add('oculto');
       await sc.wait(2600);
       api.fin();
     });

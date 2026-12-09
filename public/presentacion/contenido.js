@@ -19,8 +19,8 @@ window.CONTENIDO = {
      Los textos se encogen solos si no caben, pero cuanto más cortos, mejor. */
   escaparate: {
     /* Diapositiva 1 · máquinas con bocadillos */
-    gancho: 'PLACEHOLDER',
-    ganchoMorado: [],            /* posiciones (desde 0) de las palabras que van en morado, p. ej. [7] */
+    gancho: 'Imagina descubrir fármacos 3 veces más rápido',
+    ganchoMorado: [3, 4, 5, 6],  /* posiciones (desde 0) de las palabras que van en morado: «3 veces más rápido» */
 
     /* Diapositiva 2 · escena 3D del laboratorio + tres cifras */
     cifras: {
@@ -36,7 +36,8 @@ window.CONTENIDO = {
       letraPequena: 'PLACEHOLDER'
     },
 
-    /* Diapositiva 3 · el laboratorio trabaja solo (franja de abajo) */
+    /* Diapositiva 3 · laboratorio visto desde arriba: el texto de arriba cambia en tres momentos
+       (trabajando → detecta un fallo → corregido) */
     laboratorio: {
       inicio: 'PLACEHOLDER',
       detecta: 'PLACEHOLDER',
@@ -275,7 +276,7 @@ window.CONTENIDO = {
     ['1 – 8', 'Abrir un tema'],
     ['→  ·  Espacio  ·  AvPág', 'Avanzar (en el escaparate: siguiente diapositiva)'],
     ['←  ·  RePág', 'Retroceder (en el escaparate: diapositiva anterior)'],
-    ['Esc', 'Menú de temas'],
+    ['M', 'Menú de temas (también el botón de las tres rayas)'],
     ['E', 'Escaparate'],
     ['B', 'Pantalla en negro (cualquier tecla vuelve)'],
     ['F', 'Pantalla completa'],
@@ -284,7 +285,7 @@ window.CONTENIDO = {
   ],
   escaparateNotas: [
     'Funciona solo, en bucle. No hace falta tocar nada.',
-    '→ / ← pasan de diapositiva a mano (el bucle se detiene hasta 90 s sin tocar nada). Esc o una letra abren el menú.',
+    '→ / ← (o un clic) pasan de diapositiva a mano; el bucle se detiene hasta 90 s sin tocar nada. M abre el menú.',
     'Si alguien se queda mirando: «¿Te cuento cómo funciona?». El QR del menú le lleva los 8 temas a su móvil.',
     'Lo que más impresiona: 4 (el caso real) y 5 (el laboratorio con fallos en directo).'
   ]

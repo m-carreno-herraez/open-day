@@ -490,7 +490,6 @@
         aprobar = null; fase = 'aprobado';
         res.classList.add('aprobada');
         await sc.wait(3000);
-        api.menu();
       });
     }
     sc0.on(btn, 'click', e => { e.stopPropagation(); if (aprobar) aprobar(); });
@@ -521,7 +520,7 @@
         if (k === 'sig') {
           if (Lab.waitingHuman()) { Lab.releaseHuman(); return true; }
           if (aprobar) { aprobar(); return true; }
-          if (fase === 'aprobado') { api.menu(); return true; }
+          if (fase === 'aprobado') return true;
           return true;   /* durante el protocolo, avanzar no hace nada */
         }
         if (k === 'ant') { api.reiniciarPaso(); return true; }

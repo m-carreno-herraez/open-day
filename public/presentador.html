@@ -79,7 +79,7 @@
     <section>
       <h2>Control</h2>
       <div class="nav"><button type="button" data-cmd="ant">← Anterior</button><button type="button" class="grande" data-cmd="sig">Siguiente →</button></div>
-      <div class="fila3" style="margin-bottom:12px"><button type="button" data-cmd="menu"><span class="k">Esc</span>Menú</button><button type="button" data-cmd="escaparate"><span class="k">E</span>Escaparate</button><button type="button" data-cmd="negro"><span class="k">B</span>Negro</button></div>
+      <div class="fila3" style="margin-bottom:12px"><button type="button" data-cmd="menu"><span class="k">M</span>Menú</button><button type="button" data-cmd="escaparate"><span class="k">E</span>Escaparate</button><button type="button" data-cmd="negro"><span class="k">B</span>Negro</button></div>
       <div class="botones" id="temas"></div>
     </section>
     <section id="secFallos" hidden>
@@ -123,7 +123,7 @@
     if (/^[1-8]$/.test(k)) cmd('tema', { n: +k - 1 });
     else if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); cmd('sig'); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); cmd('ant'); }
-    else if (k === 'Escape') cmd('menu');
+    else if (k === 'm' || k === 'M') cmd('menu');
     else if (k === 'e' || k === 'E') cmd('escaparate');
     else if (k === 'b' || k === 'B' || k === '.') cmd('negro');
   });

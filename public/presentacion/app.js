@@ -32,6 +32,17 @@
   indice.id = 'indice';
   stage.appendChild(indice);
 
+  /* QR fijo en la esquina (todas las diapositivas salvo el menú y el tema 8, que ya lo llevan en grande) */
+  if (!MOVIL && C.qr && C.qr.imagen) {
+    const q = document.createElement('div');
+    q.id = 'qrEsquina';
+    q.innerHTML = `<span>${C.qr.texto || ''}</span><img alt="" src="${C.qr.imagen}">`;
+    q.querySelector('img').onerror = () => { q.remove(); document.body.classList.remove('con-qr'); };
+    stage.appendChild(q);
+    document.body.classList.add('con-qr');
+  }
+  function verQr() { document.body.classList.toggle('sin-qr', modo === 'menu' || (modo === 'tema' && C.temas[tema] && C.temas[tema].tecla === '8')); }
+
   /* ---------- Motores ---------- */
   Lab.mount(capaLab);
   Real.mount(capa3d.querySelector('canvas'));
@@ -198,20 +209,20 @@
     if (modo === 'escaparate') return escaparate(postal + 1, true);
     if (modo !== 'tema') return;
     if (temaObj && temaObj.tecla && temaObj.tecla('sig')) return;
-    if (paso < C.temas[tema].pasos.length - 1) irPaso(paso + 1); else menu();
+    if (paso < C.temas[tema].pasos.length - 1) irPaso(paso + 1); else if (MOVIL) menu();
   }
   function anterior() {
     if (modo === 'escaparate') return escaparate(postal - 1, true);
     if (modo !== 'tema') return;
     if (temaObj && temaObj.tecla && temaObj.tecla('ant')) return;
-    if (paso > 0) irPaso(paso - 1); else menu();
+    if (paso > 0) irPaso(paso - 1); else if (MOVIL) menu();
   }
 
   /* ---------- Pantalla en negro, ayuda, pantalla completa ---------- */
   function ponerNegro(v) { negro = v; document.body.classList.toggle('negro', v); sync(); }
   const ayudaEl = document.getElementById('ayuda');
   ayudaEl.innerHTML = `<h2>Teclas</h2><table>${C.teclas.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
-    <p>En el tema 5: clic en una máquina para provocar un fallo; → libera la parada de emergencia y aprueba el resultado; ← reinicia.</p>`;
+    <p>Al menú solo se va con M o el botón de las tres rayas. En el tema 5: clic en una máquina para provocar un fallo; → libera la parada de emergencia y aprueba el resultado; ← reinicia.</p>`;
   const ayuda = v => { ayudaEl.hidden = !v; };
   function pantallaCompleta() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -230,14 +241,13 @@
     switch (k) {
       case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': e.preventDefault(); siguiente(); return;
       case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); anterior(); return;
-      case 'Escape': menu(); return;
+      case 'm': case 'M': menu(); return;
       case 'e': case 'E': escaparate(0); return;
       case 'b': case 'B': case '.': ponerNegro(true); return;
       case 'f': case 'F': pantallaCompleta(); return;
       case 'p': case 'P': abrirPresentador(); return;
       case 'h': case 'H': case '?': ayuda(ayudaEl.hidden); return;
     }
-    if (modo === 'escaparate' && k.length === 1) menu();
   });
 
   /* ---------- Ratón ---------- */
@@ -253,7 +263,7 @@
     ultimo = Date.now();
     if (negro) { ponerNegro(false); return; }
     if (e.target.closest('#controles') || e.target.closest('#ayuda')) return;
-    if (modo === 'escaparate') { menu(); return; }
+    if (modo === 'escaparate') { siguiente(); return; }
     if (modo === 'tema' && !(C.temas[tema] && C.temas[tema].lab)) siguiente();
   });
   document.getElementById('controles').addEventListener('click', e => {
@@ -297,6 +307,7 @@
   }
   let ultimoEnvio = '';
   function sync() {
+    verQr();
     if (MOVIL) return;
     const msg = estado(), s = JSON.stringify(msg);
     if (s === ultimoEnvio) return;
