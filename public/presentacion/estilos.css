@@ -243,6 +243,40 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .lab-ico.on .li-l { stroke: #f1e0ff; }
 .lab-ico.on .li-liq { fill: var(--acc-t); }
 
+/* ---------- Escaparate: título + subtítulo apilados arriba ---------- */
+.postal-arriba { position: absolute; left: 140px; right: 140px; top: 96px; display: flex; flex-direction: column; gap: 22px; }
+.postal-sub2 { font-size: 56px; font-weight: 600; line-height: 1.15; color: var(--muted); }
+.postal-letra { font-size: 40px; font-weight: 500; line-height: 1.25; color: var(--muted); }
+
+/* ---------- Escaparate 2 · línea de tiempo ---------- */
+.linea-tiempo .lt-seg { fill: #24202e; }
+.linea-tiempo .lt-s1 { fill: #2e2939; }
+.linea-tiempo .lt-relleno { fill: var(--acc); filter: drop-shadow(0 0 16px rgba(161,0,255,.7)); }
+.linea-tiempo .lt-tick { stroke: #4a4459; stroke-width: 3; }
+.linea-tiempo .lt-anio { font: 600 26px var(--font); fill: #6f6a7d; }
+.linea-tiempo .lt-fase { font: 650 34px var(--font); fill: #5d586b; transition: fill .4s; }
+.linea-tiempo .lt-fase.on { fill: #fff; }
+.linea-tiempo .lt-cursor, .linea-tiempo .lt-rango, .linea-tiempo .lt-meta, .linea-tiempo .lt-cuenta { transition: opacity .5s ease; }
+.linea-tiempo .lt-cursor circle { fill: #fff; stroke: var(--acc); stroke-width: 8; filter: drop-shadow(0 0 14px rgba(161,0,255,.9)); }
+.linea-tiempo .lt-cuenta { font: 800 54px var(--font); fill: #fff; }
+.linea-tiempo .lt-rango path { fill: none; stroke: var(--acc-t); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.linea-tiempo .lt-rango text { font: 800 50px var(--font); fill: var(--acc-t); }
+.linea-tiempo .lt-meta.llega .persona { filter: drop-shadow(0 0 22px rgba(255,255,255,.45)); }
+
+/* ---------- Escaparate 4 · MHS: el enchufe ---------- */
+.mhs-enchufe .me-cable-ia { fill: none; stroke: var(--acc); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(161,0,255,.6)); }
+.mhs-enchufe .me-cable { fill: none; stroke: #3a3547; stroke-width: 4; stroke-dasharray: 10 12; transition: stroke .5s; }
+.mhs-enchufe .me-cable.on { stroke: var(--acc); animation: flujo 1s linear infinite; }
+.mhs-enchufe .me-toma .caja { fill: #1b1823; stroke: #4a4459; stroke-width: 5; transition: stroke .4s, filter .4s; }
+.mhs-enchufe .me-toma .agujero { fill: #050408; }
+.mhs-enchufe .me-toma.on .caja { stroke: var(--acc); filter: drop-shadow(0 0 28px rgba(161,0,255,.85)); }
+.mhs-enchufe .me-clavija .cuerpo { fill: #ece9f2; }
+.mhs-enchufe .me-clavija .pata { fill: #b8b2c6; }
+.mhs-enchufe .me-maq image { opacity: .28; filter: grayscale(1); transition: opacity .6s, filter .6s; }
+.mhs-enchufe .me-maq.on image { opacity: 1; filter: drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(255,255,255,.45)) drop-shadow(0 0 24px rgba(161,0,255,.6)); }
+.mhs-enchufe .me-chispa { fill: none; stroke: #e3b8ff; stroke-width: 6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mhs-enchufe .me-chispa.va { animation: olaGrande 1s ease-out forwards; }
+
 /* ---------- Escaparate 3 · laboratorio visto desde arriba ---------- */
 .lab-txt.fallo { color: #ff7883; }
 .lab-txt.ok { color: #5ff2c0; }
@@ -254,7 +288,6 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .planta .pl-base { fill: #1b1823; stroke: #4a4459; stroke-width: 4; transition: stroke .4s, fill .4s, filter .4s; }
 .planta .pl-ico * { fill: none; stroke: #8d879c; stroke-width: 4; stroke-linecap: round; transition: stroke .4s, fill .4s; }
 .planta .pl-ico .pz { fill: #8d879c; stroke: none; }
-.planta .pl-ico .rotor { transform-box: view-box; transform-origin: 0 0; }
 .planta .pl-nombre { font: 650 30px var(--font); fill: #8d879c; }
 .planta .pl-puesto.activa .pl-base { stroke: var(--acc); fill: #22102f; filter: drop-shadow(0 0 22px rgba(161,0,255,.65)); }
 .planta .pl-puesto.activa .pl-ico * { stroke: #f1e0ff; }
@@ -264,6 +297,10 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .planta .pl-puesto.mal .pl-base { stroke: var(--err); fill: #2a0f16; filter: drop-shadow(0 0 26px rgba(255,77,94,.8)); animation: latidoRojo .6s ease-in-out infinite; }
 .planta .pl-puesto.bien .pl-base { stroke: var(--ok); fill: #0f2a22; filter: drop-shadow(0 0 22px rgba(47,227,162,.6)); }
 .planta .pl-muestra { fill: #e3b8ff; filter: drop-shadow(0 0 14px var(--acc)); }
+.planta .pl-ico .rotor, .planta .pl-ico .brazo-g { transform-box: fill-box; transform-origin: center; }
+.planta .pl-puesto.activa .brazo-g { animation: brazoPl 1.4s ease-in-out infinite alternate; }
+@keyframes brazoPl { from { transform: rotate(-40deg); } to { transform: rotate(40deg); } }
+.planta .hueco { fill: none !important; stroke: none !important; }
 
 /* ---------- Franja y etiquetas del laboratorio ---------- */
 .franja { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 140px 70px; background: linear-gradient(180deg, transparent, rgba(8,6,14,.82) 42%, rgba(8,6,14,.94)); z-index: 4; pointer-events: none; }

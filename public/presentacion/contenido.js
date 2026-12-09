@@ -14,7 +14,7 @@ window.CONTENIDO = {
   letraPequena: 'Resultados comunicados por los socios del piloto de Anthropic. Datos no verificados de forma independiente.',
 
   /* ------------------------------------------------------------------ */
-  /* PRESENTACIÓN INICIAL (escaparate): cinco diapositivas en bucle.
+  /* PRESENTACIÓN INICIAL (escaparate): seis diapositivas en bucle.
      → / ← pasan de una a otra a mano. Sustituye cada 'PLACEHOLDER'.
      Los textos se encogen solos si no caben, pero cuanto más cortos, mejor. */
   escaparate: {
@@ -22,33 +22,52 @@ window.CONTENIDO = {
     gancho: 'Imagina descubrir fármacos 3 veces más rápido',
     ganchoMorado: [3, 4, 5, 6],  /* posiciones (desde 0) de las palabras que van en morado: «3 veces más rápido» */
 
-    /* Diapositiva 2 · escena 3D del laboratorio + tres cifras */
+    /* Diapositiva 2 · el problema: línea de tiempo de un fármaco */
+    problema: {
+      texto: 'Hoy, un fármaco tarda de 10 a 15 años en llegar a los pacientes.',
+      morado: [5, 6, 7, 8],          /* «10 a 15 años» */
+      /* fases aproximadas [nombre, años]; la línea dura la suma */
+      fases: [['Descubrimiento', 4], ['Preclínica', 2], ['Ensayos clínicos', 7], ['Aprobación', 2]],
+      rango: [10, 15], rangoTexto: 'de 10 a 15 años',
+      meta: 'Pacientes'
+    },
+
+    /* Diapositiva 3 · laboratorio visto desde arriba: la IA maneja las máquinas */
+    fronteras: {
+      titulo: 'La IA cada vez tiene menos fronteras',
+      morado: [5, 6],                 /* «menos fronteras» */
+      sub: 'Ahora puede manejar microscopios, robots y brazos mecánicos.',
+      puestos: [
+        { k: 'microscopio', nombre: 'Microscopio' },
+        { k: 'pipeteador', nombre: 'Robot de pipeteo' },
+        { k: 'brazo', nombre: 'Brazo mecánico' },
+        { k: 'centrifuga', nombre: 'Centrífuga' },
+        { k: 'lector', nombre: 'Lector de placas' }
+      ]
+    },
+
+    /* Diapositiva 4 · MHS: la IA se enchufa a las máquinas */
+    mhs: {
+      titulo: 'MHS: el enchufe universal entre la IA y el laboratorio.',
+      morado: [0],                    /* «MHS:» */
+      letra: 'Model Hardware Standard, un lenguaje común entre la IA y los aparatos.'
+    },
+
+    /* Diapositiva 5 · datos reales (sobre la escena 3D del laboratorio).
+       antes: se tacha · despues: la cifra grande · desde/hasta: cuenta animada · socio: la fuente */
     cifras: {
-      titulo: 'PLACEHOLDER',
-      subtitulo: 'PLACEHOLDER',
-      /* antes: se tacha · despues: la cifra grande · etiqueta y socio: debajo.
-         Deja antes: '' si no quieres tachado. */
+      titulo: 'La IA ya está cambiando la ciencia',
+      subtitulo: 'Datos publicados',
       golpes: [
-        { antes: 'PLACEHOLDER', despues: 'PLACEHOLDER', etiqueta: 'PLACEHOLDER', socio: 'PLACEHOLDER' },
-        { antes: 'PLACEHOLDER', despues: 'PLACEHOLDER', etiqueta: 'PLACEHOLDER', socio: 'PLACEHOLDER' },
-        { antes: 'PLACEHOLDER', despues: 'PLACEHOLDER', etiqueta: 'PLACEHOLDER', socio: 'PLACEHOLDER' }
+        { desde: 0, hasta: 90, etiqueta: 'de los fármacos que llegan a ensayos clínicos nunca se aprueban', socio: 'Sun et al., Acta Pharmaceutica Sinica B (2022)' },
+        { antes: '4–5 años', despues: '18 meses', etiqueta: 'para dar con un candidato a fármaco diseñado con IA', socio: 'Insilico Medicine · Nature Biotechnology (2024)' },
+        { antes: '', despues: '200 millones', etiqueta: 'de estructuras de proteínas predichas por AlphaFold, Nobel de Química 2024', socio: 'AlphaFold Protein Structure Database · EMBL-EBI' }
       ],
-      letraPequena: 'PLACEHOLDER'
+      letraPequena: ''
     },
 
-    /* Diapositiva 3 · laboratorio visto desde arriba: el texto de arriba cambia en tres momentos
-       (trabajando → detecta un fallo → corregido) */
-    laboratorio: {
-      inicio: 'PLACEHOLDER',
-      detecta: 'PLACEHOLDER',
-      fin: 'PLACEHOLDER'
-    },
-
-    /* Diapositiva 4 · la persona aprueba */
-    personas: { a: 'PLACEHOLDER', b: 'PLACEHOLDER', registro: 'PLACEHOLDER' },
-
-    /* Diapositiva 5 · cierre */
-    accenture: { marca: 'Accenture', linea: 'PLACEHOLDER', invitacion: 'PLACEHOLDER' }
+    /* Diapositiva 6 · cierre */
+    accenture: { marca: 'Accenture', linea: 'implementa el MHS a sus clientes', invitacion: 'PREGÚNTANOS' }
   },
 
   menu: { titulo: '¿Qué te interesa?', sub: 'Señala un tema y te lo cuento' },

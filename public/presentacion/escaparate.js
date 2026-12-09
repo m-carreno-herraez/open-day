@@ -8,6 +8,9 @@
   const C = CONTENIDO.escaparate;
   const L = CONTENIDO.lab;
 
+  /* Fotos de máquinas (la balanza es una ilustración propia en SVG) */
+  const FOTO = m => 'img/maquinas/' + (m === 'balanza' ? 'balanza.svg' : m + '.png');
+
   /* Texto palabra a palabra. marca = índices de palabras en morado. */
   function palabras(el, texto, marca) {
     el.innerHTML = texto.split(' ').map((w, i) => `<span class="palabra${(marca || []).includes(i) ? ' acc' : ''}">${w}</span>`).join(' ');
@@ -23,7 +26,7 @@
     root.innerHTML = `<svg class="lleno" viewBox="0 0 1920 1080">
         <g class="cables"></g>
         ${maqs.map((m, i) => `<g class="slot foto oculto" transform="translate(${xs[i]} 895)"><g class="foto-in" style="animation-delay:-${(i * .45).toFixed(2)}s">
-          <image href="img/maquinas/${m}.png" x="-115" y="-115" width="230" height="230" preserveAspectRatio="xMidYMid meet"/></g></g>`).join('')}
+          <image href="${FOTO(m)}" x="-115" y="-115" width="230" height="230" preserveAspectRatio="xMidYMid meet"/></g></g>`).join('')}
         ${maqs.map((m, i) => ICO.bocadillo(xs[i], BY, i, 'oculto')).join('')}
         <circle class="ola-grande" cx="960" cy="530" r="1150"/>
         ${ICO.nucleo(960, 530, 50, 'oculto')}
@@ -64,7 +67,7 @@
     api.capa('3d', { mode: 'work', dim: .58 });
     const G = C.cifras.golpes;
     const numerica = g => g.desde != null && g.hasta != null;
-    const fin = g => g.despues || (numerica(g) ? numES(g.hasta, 1) + ' %' : '');
+    const fin = g => g.despues || (numerica(g) ? numES(g.hasta, g.hasta % 1 ? 1 : 0) + ' %' : '');
     root.innerHTML = `<div class="banda-alta"></div><div class="banda-baja"></div>
       <div class="postal-bloque">
         <div class="t-xl aparece sombra" data-alto="250">${C.cifras.titulo}</div>
@@ -104,54 +107,109 @@
     });
   }
 
-  /* ---------- 3 · El laboratorio trabaja solo (visto desde arriba) ----------
-     Planta sencilla: cinco puestos en la mesa, el agente en el centro y una
-     muestra que va de puesto en puesto. En una vuelta falla un puesto y el
-     agente lo corrige. El texto grande de arriba cuenta cada momento. */
-  const PUESTOS = [
-    { k: 'entrada', ico: '<rect x="-46" y="-20" width="92" height="40" rx="10"/><circle cx="-24" cy="0" r="9"/><circle cx="0" cy="0" r="9"/><circle cx="24" cy="0" r="9"/>' },
-    { k: 'balanza', ico: '<rect x="-38" y="-38" width="76" height="76" rx="12"/><circle r="22"/>' },
-    { k: 'pipeteador', ico: '<rect x="-50" y="-34" width="100" height="68" rx="10"/>' + [-30, -10, 10, 30].map(x => [-16, 0, 16].map(y => `<circle class="pz" cx="${x}" cy="${y}" r="5"/>`).join('')).join('') },
-    { k: 'centrifuga', ico: '<circle r="44"/><g class="rotor">' + [0, 60, 120, 180, 240, 300].map(g => `<circle class="pz" cx="${(28 * Math.cos(g * Math.PI / 180)).toFixed(1)}" cy="${(28 * Math.sin(g * Math.PI / 180)).toFixed(1)}" r="7"/>`).join('') + '</g>' },
-    { k: 'hplc', ico: '<rect x="-50" y="-36" width="100" height="72" rx="10"/><path d="M-34 -14 h68 M-34 0 h68 M-34 14 h40"/>' }
-  ];
+  /* ---------- 2 · El problema: la línea de tiempo de un fármaco ---------- */
+  function problema(root, sc, api) {
+    const P = C.problema;
+    const X0 = 200, X1 = 1500, Y = 700;
+    const total = P.fases.reduce((t, f) => t + f[1], 0);
+    const xa = v => X0 + (X1 - X0) * v / total;
+    let acc = 0;
+    const segs = P.fases.map(([n, d]) => { const g = { n, a: acc, b: acc + d }; acc += d; return g; });
+    const [r0, r1] = P.rango || [0, total];
+    let ticks = '';
+    for (let k = 0; k <= total; k++) {
+      ticks += `<line class="lt-tick" x1="${xa(k)}" x2="${xa(k)}" y1="${Y + 18}" y2="${Y + (k % 5 ? 28 : 38)}"/>`;
+      if (k % 5 === 0) ticks += `<text class="lt-anio" x="${xa(k)}" y="${Y + 130}" text-anchor="middle">${k}</text>`;
+    }
+    root.innerHTML = `<div class="postal-texto t-xl" data-alto="330" style="top:96px"></div>
+      <svg class="lleno linea-tiempo" viewBox="0 0 1920 1080">
+        <g class="lt-linea">
+          ${segs.map((g, i) => `<rect class="lt-seg lt-s${i % 2}" x="${xa(g.a) + 3}" y="${Y - 11}" width="${xa(g.b) - xa(g.a) - 6}" height="22" rx="11"/>`).join('')}
+          <rect class="lt-relleno" x="${X0}" y="${Y - 11}" width="0" height="22" rx="11"/>
+          ${ticks}
+          ${segs.map(g => `<text class="lt-fase" x="${(xa(g.a) + xa(g.b)) / 2}" y="${Y + 82}" text-anchor="middle">${g.n}</text>`).join('')}
+        </g>
+        <g class="lt-rango oculto"><path d="M${xa(r0)} ${Y - 46} v-18 H${xa(r1)} v18"/><text x="${(xa(r0) + xa(r1)) / 2}" y="${Y - 84}" text-anchor="middle">${P.rangoTexto || ''}</text></g>
+        <g class="lt-meta oculto">${ICO.persona(X1 + 130, Y - 6, .5)}<text class="lt-fase on" x="${X1 + 130}" y="${Y + 82}" text-anchor="middle">${P.meta || ''}</text></g>
+        <g class="lt-cursor oculto" transform="translate(${X0} ${Y})"><circle r="19"/><text class="lt-cuenta" y="-46" text-anchor="middle">0</text></g>
+      </svg>`;
+    const spans = palabras(root.querySelector('.postal-texto'), P.texto, P.morado);
+    encajarTodo(root);
+    const linea = root.querySelector('.lt-linea'), relleno = root.querySelector('.lt-relleno');
+    const cursor = root.querySelector('.lt-cursor'), cuenta = root.querySelector('.lt-cuenta');
+    const fases = Array.from(root.querySelectorAll('.lt-linea .lt-fase'));
+    const rango = root.querySelector('.lt-rango'), meta = root.querySelector('.lt-meta');
+    const st = { v: 0 };
+    const put = () => {
+      const x = xa(st.v);
+      cursor.setAttribute('transform', `translate(${x.toFixed(1)} ${Y})`);
+      relleno.setAttribute('width', Math.max(0, x - X0).toFixed(1));
+      const n = Math.floor(st.v + .001);
+      cuenta.textContent = n + (n === 1 ? ' año' : ' años');
+      segs.forEach((g, i) => fases[i].classList.toggle('on', st.v >= g.a));
+    };
+    linea.style.opacity = 0;
+    sc.after(32000, api.fin);
+    sc.run(async () => {
+      await sc.wait(300);
+      await revelar(sc, spans, 100);
+      await sc.wait(500);
+      linea.style.transition = 'opacity .7s'; linea.style.opacity = 1;
+      await sc.wait(600);
+      cursor.classList.remove('oculto'); put();
+      await tween(sc, st, { v: total }, 9000, ease.inOut, put);
+      meta.classList.remove('oculto'); meta.classList.add('llega');
+      await sc.wait(500);
+      cuenta.classList.add('oculto');
+      rango.classList.remove('oculto');
+      await sc.wait(4200);
+      api.fin();
+    });
+  }
+
+  /* ---------- 3 · La IA maneja el laboratorio (visto desde arriba) ----------
+     Planta sencilla: cinco puestos, el agente en el centro y una muestra que va
+     de puesto en puesto. En cada vuelta falla uno (rojo) y el agente lo arregla (verde). */
+  const ICONOS_PLANTA = {
+    microscopio: '<circle r="44"/><circle r="18"/><g class="rotor"><circle class="hueco" r="34"/><circle class="pz" cx="0" cy="-30" r="7"/><circle class="pz" cx="26" cy="15" r="7"/><circle class="pz" cx="-26" cy="15" r="7"/></g>',
+    pipeteador: '<rect x="-50" y="-34" width="100" height="68" rx="10"/>' + [-30, -10, 10, 30].map(x => [-16, 0, 16].map(y => `<circle class="pz" cx="${x}" cy="${y}" r="5"/>`).join('')).join(''),
+    brazo: '<circle r="20"/><g class="brazo-g"><circle class="hueco" r="58"/><path d="M0 0 L34 -28 L54 10"/><circle class="pz" cx="34" cy="-28" r="7"/><path d="M48 18 l12 -4 M50 4 l12 4"/></g>',
+    centrifuga: '<circle r="44"/><g class="rotor"><circle class="hueco" r="36"/>' + [0, 60, 120, 180, 240, 300].map(g => `<circle class="pz" cx="${(28 * Math.cos(g * Math.PI / 180)).toFixed(1)}" cy="${(28 * Math.sin(g * Math.PI / 180)).toFixed(1)}" r="7"/>`).join('') + '</g>',
+    lector: '<rect x="-52" y="-38" width="104" height="76" rx="12"/><rect x="-36" y="-22" width="72" height="44" rx="6"/><path d="M-22 -8 h44 M-22 8 h30"/>'
+  };
   let vuelta = 0;
-  function laboratorio(root, sc, api) {
+  function fronteras(root, sc, api) {
+    const F = C.fronteras;
     const xs = [354, 622, 890, 1158, 1426], Y = 640, core = [890, 900];
     const fallo = [3, 1, 4][vuelta++ % 3];
-    root.innerHTML = `<div class="postal-texto t-xl lab-txt" data-alto="300" style="top:96px"></div>
+    root.innerHTML = `<div class="postal-arriba">
+        <div class="t-xl" data-alto="125"></div>
+        <div class="postal-sub2 aparece" data-alto="140">${F.sub}</div>
+      </div>
       <svg class="lleno planta" viewBox="0 0 1920 1080">
         <rect class="pl-sala" x="140" y="470" width="1500" height="560" rx="44"/>
         <rect class="pl-mesa" x="220" y="545" width="1340" height="190" rx="28"/>
         <g class="pl-cables">${xs.map(x => `<path class="pl-cable" d="${curvaD(core, [x, Y + 132], { alto: 40 })}"/>`).join('')}</g>
-        ${PUESTOS.map((p, i) => `<g class="pl-puesto oculto" transform="translate(${xs[i]} ${Y})"><rect class="pl-base" x="-72" y="-72" width="144" height="144" rx="26"/><g class="pl-ico">${p.ico}</g></g>`).join('')}
-        ${PUESTOS.map((p, i) => `<text class="pl-nombre oculto" x="${xs[i]}" y="${Y + 112}" text-anchor="middle">${L.nombres[p.k]}</text>`).join('')}
+        ${F.puestos.map((p, i) => `<g class="pl-puesto oculto" transform="translate(${xs[i]} ${Y})"><rect class="pl-base" x="-72" y="-72" width="144" height="144" rx="26"/><g class="pl-ico">${ICONOS_PLANTA[p.k] || ''}</g></g>`).join('')}
+        ${F.puestos.map((p, i) => `<text class="pl-nombre oculto" x="${xs[i]}" y="${Y + 112}" text-anchor="middle">${p.nombre}</text>`).join('')}
         <circle class="pl-muestra oculto" r="15" cx="${xs[0] - 130}" cy="${Y}"/>
         ${ICO.nucleo(core[0], core[1], 44, 'pl-nuc oculto')}
         <g class="pulsos"></g>
       </svg>`;
-    const txt = root.querySelector('.lab-txt');
+    const spans = palabras(root.querySelector('.postal-arriba .t-xl'), F.titulo, F.morado);
+    const sub = root.querySelector('.postal-sub2');
+    encajarTodo(root);
     const puestos = Array.from(root.querySelectorAll('.pl-puesto')), nombres = Array.from(root.querySelectorAll('.pl-nombre'));
     const muestra = root.querySelector('.pl-muestra'), nuc = root.querySelector('.pl-nuc');
     const cables = Array.from(root.querySelectorAll('.pl-cable')), gP = root.querySelector('.pulsos');
     const m = { x: xs[0] - 130 };
     const putM = () => muestra.setAttribute('cx', m.x.toFixed(1));
-    async function decir(t, cls) {
-      txt.classList.add('sale', 'off');
-      await sc.wait(350);
-      txt.className = 'postal-texto t-xl lab-txt sale off ' + (cls || '');
-      txt.textContent = t;
-      N.encajar(txt);
-      void txt.offsetWidth;
-      txt.classList.remove('off');
-    }
-    txt.textContent = C.laboratorio.inicio;
-    N.encajar(txt);
-    txt.classList.add('sale', 'off');
     sc.after(40000, api.fin);
     sc.run(async () => {
-      await sc.wait(200); txt.classList.remove('off');
-      await sc.wait(500);
+      await sc.wait(300);
+      await revelar(sc, spans, 100);
+      await sc.wait(300); on(sub);
+      await sc.wait(700);
       for (let i = 0; i < 5; i++) { puestos[i].classList.remove('oculto'); nombres[i].classList.remove('oculto'); await sc.wait(120); }
       nuc.classList.remove('oculto'); nuc.classList.add('emite');
       cables.forEach(cb => cb.classList.add('on'));
@@ -163,15 +221,13 @@
         await tween(sc, m, { x: xs[i] }, 700, ease.inOut, putM);
         p.classList.add('activa');
         if (i === fallo) {
-          await sc.wait(700);
+          await sc.wait(800);
           p.classList.add('mal'); nuc.classList.add('piensa');
-          await decir(C.laboratorio.detecta, 'fallo');
-          await sc.wait(1200);
-          for (let k = 0; k < 3; k++) { await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 420 }); }
+          await sc.wait(1300);
+          for (let k = 0; k < 3; k++) await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 420 });
           p.classList.remove('mal'); p.classList.add('bien'); nuc.classList.remove('piensa');
-          await decir(C.laboratorio.fin, 'ok');
-          await sc.wait(1600);
-        } else await sc.wait(1100);
+          await sc.wait(1400);
+        } else await sc.wait(1200);
         pulso(sc, gP, [xs[i], Y + 132], core, { alto: 40, dur: 520, vuelta: true });
         p.classList.remove('activa'); p.classList.add('hecho');
       }
@@ -182,47 +238,60 @@
     });
   }
 
-  /* ---------- 4 · Las personas deciden ---------- */
-  function personas(root, sc, api) {
-    root.innerHTML = `<div class="postal-texto t-xl" data-alto="300" style="top:96px"></div>
-      <svg class="lleno" viewBox="0 0 1920 1080">
-        <g class="cables"><path class="cable flujo" d="M480 640 C760 560 1180 560 1440 640"/></g>
-        ${ICO.nucleo(360, 640, 70, 'emite piensa')}
-        ${ICO.persona(1610, 640, 1.3)}
-        <g class="tc oculto">${ICO.tarjeta(0, 0)}</g>
-        <g class="cur oculto">${ICO.cursor(0, 0)}</g>
-      </svg>
-      <div class="postal-texto aparece" data-alto="130" style="top:880px;text-align:center;font-size:50px;font-weight:700;color:#5ff2c0">✓ ${C.personas.registro}</div>`;
-    const tit = root.querySelector('.postal-texto');
-    tit.innerHTML = `<div>${C.personas.a.split(' ').map(w => `<span class="palabra">${w}</span>`).join(' ')}</div>
-      <div class="acc">${C.personas.b.split(' ').map(w => `<span class="palabra">${w}</span>`).join(' ')}</div>`;
+  /* ---------- 4 · MHS: la IA se enchufa a las máquinas ---------- */
+  function mhs(root, sc, api) {
+    const M = C.mhs;
+    const maqs = ['balanza', 'centrifuga', 'pipeteador', 'camara', 'brazo'];
+    const S = [960, 760], core = [330, 760];
+    const pos = [-32, -16, 0, 16, 32].map(g => [S[0] + 420 * Math.cos(g * Math.PI / 180), S[1] + 420 * Math.sin(g * Math.PI / 180)]);
+    const P0 = 690, P1 = 906;            /* clavija: suelta → enchufada */
+    root.innerHTML = `<div class="postal-arriba">
+        <div class="t-xl" data-alto="250"></div>
+        <div class="postal-letra aparece" data-alto="110">${M.letra}</div>
+      </div>
+      <svg class="lleno mhs-enchufe" viewBox="0 0 1920 1080">
+        <g class="me-cables">${pos.map(p => `<path class="me-cable" d="M${S[0] + 60} ${S[1]} L${(p[0] - 64).toFixed(0)} ${p[1].toFixed(0)}"/>`).join('')}</g>
+        <path class="me-cable-ia" d=""/>
+        <circle class="me-chispa" cx="${S[0] - 40}" cy="${S[1]}" r="160"/>
+        <g class="me-toma" transform="translate(${S[0]} ${S[1]})"><rect class="caja" x="-60" y="-84" width="120" height="168" rx="26"/>
+          <rect class="agujero" x="-60" y="-36" width="28" height="16" rx="4"/><rect class="agujero" x="-60" y="20" width="28" height="16" rx="4"/></g>
+        <g class="me-clavija"><rect class="cuerpo" x="-112" y="-46" width="92" height="92" rx="20"/><rect class="pata" x="-22" y="-32" width="48" height="12" rx="3"/><rect class="pata" x="-22" y="20" width="48" height="12" rx="3"/></g>
+        ${pos.map((p, i) => `<g class="me-maq" transform="translate(${p[0].toFixed(0)} ${p[1].toFixed(0)})"><image href="${FOTO(maqs[i])}" x="-60" y="-60" width="120" height="120" preserveAspectRatio="xMidYMid meet"/></g>`).join('')}
+        ${ICO.nucleo(core[0], core[1], 56, 'me-nuc emite')}
+        <g class="pulsos"></g>
+      </svg>`;
+    const spans = palabras(root.querySelector('.postal-arriba .t-xl'), M.titulo, M.morado);
+    const letra = root.querySelector('.postal-letra');
     encajarTodo(root);
-    const spans = Array.from(tit.querySelectorAll('.palabra'));
-    const tc = root.querySelector('.tc'), card = tc.querySelector('.tarjeta'), btn = tc.querySelector('.t-boton');
-    const cur = root.querySelector('.cur'), reg = root.querySelectorAll('.postal-texto')[1];
-    const pos = { x: 360, y: 640, s: .2 }, cp = { x: 1760, y: 1000 };
-    const put = () => tc.setAttribute('transform', `translate(${pos.x} ${pos.y}) scale(${pos.s})`);
-    const putC = () => cur.setAttribute('transform', `translate(${cp.x} ${cp.y})`);
-    put(); putC();
-    sc.after(15000, api.fin);
+    const clav = root.querySelector('.me-clavija'), cableIA = root.querySelector('.me-cable-ia'), toma = root.querySelector('.me-toma');
+    const chispa = root.querySelector('.me-chispa'), cables = Array.from(root.querySelectorAll('.me-cable'));
+    const maqEls = Array.from(root.querySelectorAll('.me-maq')), gP = root.querySelector('.pulsos');
+    const st = { x: P0 };
+    const put = () => { clav.setAttribute('transform', `translate(${st.x.toFixed(1)} ${S[1]})`); cableIA.setAttribute('d', `M${core[0] + 56} ${S[1]} H${(st.x - 112).toFixed(1)}`); };
+    put();
+    sc.after(30000, api.fin);
     sc.run(async () => {
       await sc.wait(300);
-      await revelar(sc, spans, 110);
-      await sc.wait(900);
-      tc.classList.remove('oculto');
-      await tween(sc, pos, { s: 1.4 }, 700, ease.back, put);
-      await sc.wait(500);
-      await tween(sc, pos, { x: 990 }, 1800, ease.inOut, put);
-      cur.classList.remove('oculto');
-      await tween(sc, cp, { x: 990 - 64 * 1.4 + 8, y: 640 + 81 * 1.4 + 4 }, 1300, ease.inOut, putC);
-      btn.classList.add('pulsado'); await sc.wait(180); btn.classList.remove('pulsado');
-      card.classList.add('aprobada');
-      await sc.wait(700);
-      on(reg);
+      await revelar(sc, spans, 100);
+      await sc.wait(300); on(letra);
+      await sc.wait(1200);
+      await tween(sc, st, { x: P1 }, 900, ease.in, put);
+      toma.classList.add('on'); chispa.classList.add('va');
+      await sc.wait(350);
+      for (let i = 0; i < 5; i++) { cables[i].classList.add('on'); maqEls[i].classList.add('on'); await sc.wait(160); }
+      await sc.wait(400);
+      sc.after(11000, api.fin);
+      for (;;) {
+        const i = Math.floor(Math.random() * 5);
+        await pulso(sc, gP, [core[0] + 56, S[1]], [S[0] - 60, S[1]], { alto: 0, dur: 380 });
+        pulso(sc, gP, [S[0] + 60, S[1]], [pos[i][0] - 64, pos[i][1]], { alto: 0, dur: 420 })
+          .then(() => pulso(sc, gP, [pos[i][0] - 64, pos[i][1]], [S[0] + 60, S[1]], { alto: 0, dur: 420, vuelta: true }));
+        await sc.wait(160);
+      }
     });
   }
 
-  /* ---------- 5 · Accenture: pregúntanos ---------- */
+  /* ---------- 6 · Accenture: pregúntanos ---------- */
   function accenture(root, sc, api) {
     const cols = 12, filas = 3;
     let icos = '';
@@ -258,9 +327,10 @@
 
   window.POSTALES = [
     { id: 'gancho', build: gancho, nombre: 'Gancho' },
-    { id: 'cifras', build: cifras, nombre: 'Cifras del caso real' },
-    { id: 'laboratorio', build: laboratorio, nombre: 'El laboratorio trabaja solo' },
-    { id: 'personas', build: personas, nombre: 'Las personas deciden' },
+    { id: 'problema', build: problema, nombre: '10 a 15 años por fármaco' },
+    { id: 'fronteras', build: fronteras, nombre: 'La IA maneja el laboratorio' },
+    { id: 'mhs', build: mhs, nombre: 'MHS: el enchufe universal' },
+    { id: 'cifras', build: cifras, nombre: 'Datos reales' },
     { id: 'accenture', build: accenture, nombre: 'Accenture · Pregúntanos' }
   ];
 })();
