@@ -22,7 +22,9 @@
     const xs = [350, 655, 960, 1265, 1570];
     root.innerHTML = `<svg class="lleno" viewBox="0 0 1920 1080">
         <g class="cables"></g>
-        ${maqs.map((m, i) => ICO.maquina(m, xs[i] - 120, 770, 1, 'oculto')).join('')}
+        ${maqs.map((m, i) => `<g class="slot foto oculto" transform="translate(${xs[i]} 885)"><g class="foto-in" style="animation-delay:-${(i * .45).toFixed(2)}s">
+          <rect class="foto-fondo" x="-120" y="-120" width="240" height="240" rx="34"/>
+          <image href="img/maquinas/${m}.png" x="-104" y="-104" width="208" height="208" preserveAspectRatio="xMidYMid meet"/></g></g>`).join('')}
         ${maqs.map((m, i) => ICO.bocadillo(xs[i], 668, i, 'oculto')).join('')}
         <circle class="ola-grande" cx="960" cy="530" r="1150"/>
         ${ICO.nucleo(960, 530, 50, 'oculto')}

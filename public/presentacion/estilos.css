@@ -138,6 +138,13 @@ body.sin-cursor, body.sin-cursor * { cursor: none !important; }
 .activa .m-lector .led-barra { animation: ledVerde 1s ease-in-out infinite; }
 .congelada .maq * { animation-play-state: paused !important; }
 
+/* fotos de máquinas (diapositiva 1): ficha clara con el brillo morado al conectarse */
+.slot.foto .foto-fondo { fill: #eeecf3; stroke: #3a3547; stroke-width: 4; transition: stroke .5s, filter .5s; }
+.slot.foto.luz .foto-fondo { stroke: var(--acc); stroke-width: 7; filter: drop-shadow(0 0 24px rgba(161,0,255,.8)); }
+.slot.foto .foto-in { transform-box: fill-box; transform-origin: center bottom; }
+.activa.foto .foto-in { animation: fotoFlota 2.4s ease-in-out infinite; }
+@keyframes fotoFlota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
 /* ---------- Bocadillos (idiomas) ---------- */
 .bocadillo .bc-in { transform-box: fill-box; transform-origin: center bottom; animation: charla 1.8s ease-in-out infinite; }
 .bocadillo:nth-of-type(2n) .bc-in { animation-delay: -.6s; }
