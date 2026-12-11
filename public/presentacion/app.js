@@ -421,7 +421,15 @@
     /* Contenido ampliado del tema: «mas» (texto) y «experimentos» (tarjetas con enlace) */
     function htmlMasMovil(def) {
       let h = htmlMas(def.mas);
-      if (def.experimentos) h += `<h2>${def.titulo}</h2><div class="m-exps">${def.experimentos.map(e => `<a class="m-exp" href="${def.url}#${e.id}" target="_blank" rel="noopener">
+      /* Tema 8: ficha de contacto y mensaje, en grande y legibles */
+      if (def.tecla === '8' && C.contacto) {
+        const K = C.contacto, P = C.pendientes || {};
+        h += `<div class="m-ficha">${K.foto ? `<div class="foto"><img alt="" src="${K.foto}"></div>` : ''}
+            <div class="nombre">${K.nombre || ''}</div><div class="area">${K.area || ''}</div>
+            ${K.email ? `<a class="email" href="mailto:${K.email}">${K.email}</a>` : ''}</div>
+          ${P.mensaje && !/^\s*\[/.test(P.mensaje) ? `<section><h2>${P.mensaje}</h2>${(P.puntos || []).map(t => `<p class="m-punto">${t}</p>`).join('')}</section>` : ''}`;
+      }
+      if (def.experimentos) h += `<div class="m-exps">${def.experimentos.map(e => `<a class="m-exp" href="${def.url}#${e.id}" target="_blank" rel="noopener">
           <span class="soc">${e.socio}</span><span class="tit">${e.titulo}</span><span class="res">${e.resumen}</span>
           ${e.dato ? `<span class="dato">${e.dato}</span>` : ''}<span class="ir">${def.leer || 'Leer'} ↗</span></a>`).join('')}</div>
         ${def.fuente ? `<p class="m-fuente">${def.fuente}</p>` : ''}`;
@@ -452,6 +460,8 @@
         const mas = htmlMasMovil(def);
         masEl.innerHTML = mas;
         document.body.classList.toggle('m-con-mas', !!mas);
+        /* temas que en el móvil se leen como página (sin la animación reducida) */
+        document.body.classList.toggle('m-sin-lienzo', !!def.movilSinLienzo);
         scrollTo(0, 0);
         requestAnimationFrame(escalar);
       },

@@ -189,9 +189,9 @@ window.CONTENIDO = {
     },
     {
       /* Los seis experimentos publicados por Anthropic. Cada tarjeta enlaza a su apartado del anuncio (url + '#' + id). */
-      tecla: '3', titulo: 'Más sobre el MHS', corto: 'Más sobre el MHS', icono: 'experimentos', desc: 'Los 6 experimentos publicados del piloto', dur: '30 s', sinRotulo: true,
+      tecla: '3', titulo: 'Más sobre el MHS', corto: 'Más sobre el MHS', icono: 'experimentos', desc: 'Los 6 experimentos publicados del piloto', dur: '30 s', sinRotulo: true, movilSinLienzo: true,
       pasos: ['Seis experimentos publicados del piloto del MHS.'],
-      pasosMovil: ['Seis experimentos publicados del piloto. Desliza hacia abajo para leerlos.'],
+      pasosMovil: ['Seis experimentos publicados del piloto. Toca uno para leerlo.'],
       notas: [
         'Anthropic publicó en agosto de 2026 seis experimentos de los socios del piloto: Genentech, Universidad de Washington, Carnegie Mellon, HHMI Janelia, QuEra y Tetsuwan Scientific.',
         'Cada tarjeta abre el experimento en la web de Anthropic.',
@@ -292,7 +292,7 @@ window.CONTENIDO = {
       ]
     },
     {
-      tecla: '8', titulo: 'Contacto', corto: 'Contacto', icono: 'contacto', desc: 'Nuestra propuesta y cómo hablar con nosotros', dur: '20 s',
+      tecla: '8', titulo: 'Contacto', corto: 'Contacto', icono: 'contacto', movilSinLienzo: true, desc: 'Nuestra propuesta y cómo hablar con nosotros', dur: '20 s',
       pasos: ['Contáctanos.'],
       notas: [
         'Cuenta el mensaje de la pantalla: conectamos el laboratorio a la IA, con seguridad y a escala.',
