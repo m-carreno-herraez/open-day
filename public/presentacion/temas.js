@@ -37,7 +37,7 @@
      1 · ¿Qué es un agente de IA?
      ====================================================================== */
   function tema1(lz) {
-    const nombres = ['Entiende', 'Planifica', 'Actúa', 'Comprueba'];
+    const nombres = ['Interpreta', 'Planifica', 'Ejecuta', 'Verifica'];
     const cx = 450, cy = 455, Rr = 220;
     const P = [[cx, cy - Rr], [cx + Rr, cy], [cx, cy + Rr], [cx - Rr, cy]];
     const pt = a => [cx + Rr * Math.cos(a), cy + Rr * Math.sin(a)];
@@ -275,6 +275,37 @@
         }
       }
     };
+  }
+
+  /* ======================================================================
+     2 · El problema y el MHS: encadena las dos escenas anteriores
+     (los 3 primeros pasos son los del problema; el resto, los del MHS)
+     ====================================================================== */
+  function temaProblemaMhs(lz) {
+    lz.innerHTML = '<div class="sub-escena lleno"></div><div class="sub-escena lleno fuera"></div>';
+    const [a, b] = lz.children;
+    const A = tema2(a), B = tema3(b), N_PROBLEMA = 3;
+    return {
+      paso(i, sc) {
+        const mhs = i >= N_PROBLEMA;
+        a.classList.toggle('fuera', mhs); b.classList.toggle('fuera', !mhs);
+        if (mhs) B.paso(i - N_PROBLEMA, sc); else A.paso(i, sc);
+      }
+    };
+  }
+
+  /* ======================================================================
+     3 · Más sobre el MHS: los seis experimentos publicados, con enlace
+     ====================================================================== */
+  function temaExperimentos(lz) {
+    const T = TX.find(t => t.experimentos) || { experimentos: [] };
+    const flecha = '<svg class="ir" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
+    lz.innerHTML = `<div class="exp-grid">${T.experimentos.map(e => `<a class="exp aparece" href="${T.url}#${e.id}" target="_blank" rel="noopener">${flecha}
+        <div class="soc">${e.socio}</div><div class="tit">${e.titulo}</div><div class="res">${e.resumen}</div>
+        ${e.dato ? `<div class="dato">${e.dato}</div>` : ''}</a>`).join('')}</div>
+      <div class="exp-fuente aparece">${T.fuente || ''}</div>`;
+    const partes = $$(lz, '.aparece');
+    return { paso(i, sc) { sc.run(async () => { for (const p of partes) { await sc.wait(110); on(p); } }); } };
   }
 
   /* ======================================================================
@@ -659,21 +690,33 @@
   function tema8(lz) {
     const P = CONTENIDO.pendientes;
     const pend = s => /^\s*\[/.test(s);
+    const K = CONTENIDO.contacto || {};
+    const iniciales = (K.nombre || '').split(' ').filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('');
     lz.innerHTML = `<div class="contacto">
-      <div class="mensaje aparece ${pend(P.mensaje) ? 'pendiente' : ''}">${P.mensaje}</div>
-      <div class="qr aparece"><img alt="" src="qr.png"></div>
-      <div class="dato aparece ${pend(P.contacto) ? 'muted' : ''}">${P.contacto}</div>
-      <div class="preg aparece">Pregúntame.</div></div>`;
-    const img = $(lz, '.qr img'), qr = $(lz, '.qr');
-    /* qr.png (contacto) si existe; si no, el QR de la versión móvil */
-    const otro = CONTENIDO.qr && CONTENIDO.qr.imagen;
-    img.onerror = () => {
-      if (otro && !img.dataset.otro) { img.dataset.otro = '1'; img.src = otro; return; }
-      img.remove(); qr.classList.add('vacio'); qr.textContent = 'QR';
-    };
-    const partes = $$(lz, '.aparece');
-    return { paso(i, sc) { sc.run(async () => { for (const p of partes) { await sc.wait(300); on(p); } }); } };
+      <div class="bloque">
+        <div class="mensaje aparece ${pend(P.mensaje) ? 'pendiente' : ''}">${P.mensaje}</div>
+        ${(P.puntos || []).map(t => `<div class="punto aparece"><svg viewBox="0 0 24 24"><path d="M6 4 L18 12 L6 20"/></svg>${t}</div>`).join('')}
+      </div>
+      <div class="ficha aparece">
+        <div class="foto"><span>${iniciales}</span>${K.foto ? `<img alt="" src="${K.foto}">` : ''}</div>
+        <div class="nombre">${K.nombre || ''}</div>
+        <div class="area">${K.area || ''}</div>
+        <div class="email">${K.email || ''}</div>
+      </div>
+      <div class="preg aparece">Contáctanos.</div></div>`;
+    /* si la foto no existe, se quedan las iniciales */
+    const foto = $(lz, '.ficha img');
+    if (foto) {
+      foto.onerror = () => foto.remove();
+      /* la foto puede ser un recorte transparente: sin las iniciales detrás */
+      const ini = $(lz, '.ficha .foto span');
+      if (foto.complete && foto.naturalWidth) ini.remove(); else foto.onload = () => ini.remove();
+    }
+    /* la ficha de contacto sale nada más entrar; el resto, uno tras otro */
+    const ficha = $(lz, '.ficha'), partes = $$(lz, '.aparece').filter(p => p !== ficha);
+    return { paso(i, sc) { on(ficha); sc.run(async () => { for (const p of partes) { await sc.wait(300); on(p); } }); } };
   }
 
-  window.TEMAS = [tema1, tema2, tema3, tema4, tema5, tema6, tema7, tema8];
+  /* mismo orden que CONTENIDO.temas */
+  window.TEMAS = [tema1, temaProblemaMhs, temaExperimentos, tema4, tema5, tema6, tema7, tema8];
 })();

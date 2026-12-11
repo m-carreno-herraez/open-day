@@ -23,6 +23,7 @@ body.m-en-menu #mMenu { display: block; }
 .m-bal .num { font-size: 30px; font-weight: 800; line-height: 1; color: var(--acc-t); }
 .m-bal svg { position: absolute; right: 10px; top: 10px; width: 58px; height: 58px; }
 .m-bal .tit { margin-top: 50px; font-size: 17px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.m-bal .desc { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--muted); }
 .m-bal.destacada { border-color: var(--acc); background: linear-gradient(160deg, #2a1240, #18151f 70%); box-shadow: 0 0 30px rgba(161,0,255,.22); }
 
 /* ---------- Un tema, en vertical ---------- */
@@ -61,10 +62,43 @@ body.m-en-tema #mTema { display: flex; }
 .movil .vista .cabecera, .movil .vista .progreso, .movil .vista .rotulo, .movil .vista .letra,
 .movil .vista .franja, .movil .vista .aviso { display: none; }
 /* Tema 8: el QR no tiene sentido en el propio móvil */
-.movil .contacto .qr, .movil .contacto .dato { display: none; }
-.movil .contacto .mensaje { width: auto; right: 140px; }
+.movil .contacto .ficha { display: none; }
+.movil .contacto .bloque { width: auto; right: 140px; }
 /* Sin cursor en pantalla táctil */
 .movil .tip-lab { display: none; }
+
+/* Aviso destacado para girar el móvil (temas con «girar: true») */
+#mGiro { display: none; align-items: center; gap: 12px; margin: 0 14px 12px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--acc); background: linear-gradient(135deg, #2a1240, #18151f 75%); font-size: 16px; font-weight: 700; line-height: 1.25; animation: mEntra .5s both; }
+body.m-en-tema.m-girar #mGiro { display: flex; }
+body.m-girar #mGira { display: none; }
+#mGiro svg { flex: none; width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#mGiro .flecha-giro { stroke: var(--acc-t); }
+#mGiro .movil-ico { transform-box: fill-box; transform-origin: center; animation: mGirar 2.6s ease-in-out infinite; }
+@keyframes mGirar { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(90deg); } 100% { transform: rotate(0); } }
+
+/* «Saber más»: botón bajo el tema y contenido ampliado debajo */
+#mMasAviso { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px auto max(16px, env(safe-area-inset-bottom)); padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--acc); background: var(--card); font-size: 16px; font-weight: 700; }
+#mMasAviso svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: mBaja 1.8s ease-in-out infinite; }
+@keyframes mBaja { 50% { transform: translateY(3px); } }
+body.m-en-tema.m-con-mas #mMasAviso { display: flex; }
+#mMas { display: none; max-width: 760px; margin: 0 auto; padding: 18px 20px max(40px, env(safe-area-inset-bottom)); }
+body.m-en-tema.m-con-mas #mMas { display: block; }
+#mMas h2 { margin: 10px 0 8px; font-size: clamp(26px, 7.4vw, 38px); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+#mMas section { padding: 18px 0; border-top: 1px solid #2a2436; }
+#mMas h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-t); }
+#mMas p { margin: 0; font-size: 17px; line-height: 1.5; color: #e8e4f0; }
+#mMas dl { margin: 0; }
+#mMas dt { margin-top: 10px; font-size: 17px; font-weight: 750; }
+#mMas dd { margin: 2px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.m-exps { display: grid; gap: 12px; margin-top: 12px; }
+.m-exp { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--card); color: #fff; text-decoration: none; }
+.m-exp:active { border-color: var(--acc); background: #1f1729; }
+.m-exp .soc { font-size: 13px; font-weight: 700; color: var(--acc-t); }
+.m-exp .tit { font-size: 19px; font-weight: 750; line-height: 1.2; }
+.m-exp .res { font-size: 15px; line-height: 1.4; color: var(--muted); }
+.m-exp .dato { font-size: 15px; font-weight: 700; }
+.m-exp .ir { margin-top: 4px; font-size: 14px; font-weight: 700; color: #e2c3ff; }
+.m-fuente { margin-top: 14px !important; font-size: 12px !important; color: var(--dim) !important; }
 
 /* ---------- En horizontal: la animación a pantalla completa ---------- */
 @media (orientation: landscape) {
@@ -72,7 +106,7 @@ body.m-en-tema #mTema { display: flex; }
   #mMenu { max-width: 1100px; }
   body.m-en-tema #mTema { display: block; height: 100vh; height: 100dvh; }
   #mCab { position: fixed; left: 0; top: 0; z-index: 5; padding: max(10px, env(safe-area-inset-top)) 10px 10px max(10px, env(safe-area-inset-left)); }
-  #mTitulo, #mCuerpo, #mPuntos, #mGira { display: none !important; }
+  #mTitulo, #mCuerpo, #mPuntos, #mGira, #mGiro, #mMasAviso, #mMas { display: none !important; }
   #marco { position: fixed; margin: 0; top: 0; bottom: 0; left: calc(68px + env(safe-area-inset-left)); right: calc(68px + env(safe-area-inset-right)); width: auto; aspect-ratio: auto; }
   #mNav { position: fixed; inset: 0; padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); pointer-events: none; }
   #mNav button { width: 50px; height: 50px; pointer-events: auto; }

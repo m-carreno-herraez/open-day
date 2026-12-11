@@ -27,6 +27,8 @@
     <button type="button" id="mVolver"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div id="mTitulo"></div>
   </header>
+  <!-- Aviso destacado en los temas con «girar: true» (solo en vertical) -->
+  <div id="mGiro"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="movil-ico"><rect x="15" y="6" width="18" height="34" rx="4"/><path d="M21 35h6"/></g><path class="flecha-giro" d="M38 14a16 16 0 0 1 2 14M40 28l-4-1M40 28l2-4"/></svg><span></span></div>
   <div id="marco">
     <div id="stage">
       <div id="sinWebgl"></div>
@@ -49,7 +51,10 @@
     <button type="button" id="mSig" aria-label="Siguiente"><svg class="flecha" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="menu-ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </nav>
   <p id="mGira"></p>
+  <button type="button" id="mMasAviso"><span></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
+<!-- Contenido ampliado del tema (Saber más, experimentos): se lee deslizando hacia abajo -->
+<section id="mMas"></section>
 
 <script src="presentacion/vendor/three.min.js"></script>
 <script src="presentacion/contenido.js"></script>

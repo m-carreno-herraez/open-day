@@ -135,11 +135,11 @@
     if (MOVIL) { mostrar(() => {}); M.menu(); sync(); return; }
     const Q = C.qr || {};
     mostrar((el, sc) => {
-      el.innerHTML = `<div class="menu-tit"><div class="t-xl">${C.menu.titulo}</div><div class="sub">${C.menu.sub}</div></div>
+      el.innerHTML = `<div class="menu-tit"><div class="t-xl">${C.menu.titulo}</div>${C.menu.sub ? `<div class="sub">${C.menu.sub}</div>` : ''}</div>
         ${Q.imagen ? `<div class="menu-qr"><div class="txt">${Q.texto || ''}<small>${Q.sub || ''}</small></div><img alt="" src="${Q.imagen}"></div>` : ''}
         <div class="mosaico">${C.temas.map((t, i) => `<div class="baldosa ${t.destacado ? 'destacada' : ''}" data-i="${i}">
-          <div class="num">${t.tecla}</div>${t.destacado ? '<span class="marca">Destacado</span>' : ''}
-          <svg viewBox="0 0 120 120">${ICO.MENU[t.icono]}</svg><div class="tit">${t.corto}</div></div>`).join('')}</div>`;
+          <div class="num">${t.tecla}</div>
+          <svg viewBox="0 0 120 120">${ICO.MENU[t.icono]}</svg><div class="pie"><div class="tit">${t.corto}</div>${t.desc ? `<div class="desc">${t.desc}</div>` : ''}</div></div>`).join('')}</div>`;
       el.querySelectorAll('.baldosa').forEach((b, k) => sc.after(100 + k * 70, () => b.classList.add('on')));
       const qrImg = el.querySelector('.menu-qr img');
       if (qrImg) qrImg.onerror = () => qrImg.parentNode.remove();
@@ -160,6 +160,48 @@
     cambio: () => sync(),
     reiniciarPaso: () => irPaso(paso)
   };
+
+  /* ---------- «Saber más»: contenido ampliado de un tema (def.mas) ----------
+     En el puesto es un panel que sube con la rueda del ratón, ↓ o un clic en la pista;
+     en el móvil se lee debajo del tema, deslizando hacia abajo. */
+  function htmlMas(mas) {
+    if (!mas) return '';
+    return `<h2>${mas.titulo || ''}</h2>${(mas.secciones || []).map(s => `<section><h3>${s.t}</h3>
+      ${s.p ? `<p>${s.p}</p>` : ''}${s.lista ? `<dl>${s.lista.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}</section>`).join('')}`;
+  }
+  let masCtl = null;
+  function montarMas(el, def, sc) {
+    masCtl = null;
+    if (MOVIL || !def.mas) return;
+    const etiqueta = (C.movil && C.movil.saberMas) || 'Saber más';
+    el.insertAdjacentHTML('beforeend', `<button type="button" class="mas-pista">${etiqueta}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mas-panel"><div class="mas-cont">${htmlMas(def.mas)}
+        <button type="button" class="mas-volver"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Volver a la animación</button></div></div>`);
+    const panel = el.querySelector('.mas-panel');
+    const abierto = () => el.classList.contains('mas-abierto');
+    const abrir = v => { el.classList.toggle('mas-abierto', v); if (v) panel.scrollTop = 0; ultimo = Date.now(); };
+    el.querySelector('.mas-pista').addEventListener('click', e => { e.stopPropagation(); abrir(true); });
+    el.querySelector('.mas-volver').addEventListener('click', e => { e.stopPropagation(); abrir(false); });
+    panel.addEventListener('click', e => e.stopPropagation());
+    panel.addEventListener('scroll', () => { ultimo = Date.now(); }, { passive: true });
+    el.addEventListener('wheel', e => {
+      ultimo = Date.now();
+      if (!abierto() && e.deltaY > 20) abrir(true);
+      else if (abierto() && panel.scrollTop <= 0 && e.deltaY < -20) abrir(false);
+    }, { passive: true });
+    masCtl = {
+      /* ↓ abre o baja; ↑ sube o, arriba del todo, cierra; Esc cierra */
+      tecla(k) {
+        if (k === 'ArrowDown') { if (!abierto()) abrir(true); else panel.scrollBy({ top: 320, behavior: 'smooth' }); return true; }
+        if (!abierto()) return false;
+        if (k === 'ArrowUp') { if (panel.scrollTop > 0) panel.scrollBy({ top: -320, behavior: 'smooth' }); else abrir(false); return true; }
+        if (k === 'Escape') { abrir(false); return true; }
+        return false;
+      }
+    };
+    sc.add(() => { masCtl = null; });
+  }
+
   function abrirTema(i) {
     const def = C.temas[i];
     if (!def) return;
@@ -170,7 +212,7 @@
     mostrar((el, sc) => {
       temaSc = sc;
       if (def.lab) el.classList.add('vista-lab');
-      const sinRotulo = def.lab || def.tecla === '8';
+      const sinRotulo = def.lab || def.sinRotulo || def.tecla === '8';
       el.innerHTML = `<div class="lienzo lleno"></div>
         <div class="cabecera"><b>${def.tecla}</b>${def.titulo}</div>
         <div class="progreso">${def.pasos.length > 1 ? def.pasos.map(() => '<i></i>').join('') : ''}</div>
@@ -179,6 +221,7 @@
       rotuloEl = el.querySelector('.rotulo');
       try { temaObj = TEMAS[i](el.querySelector('.lienzo'), sc, apiTema); } catch (e) { console.error(e); temaObj = { paso() {} }; }
       if (M) M.seguirEstado(el, sc);
+      montarMas(el, def, sc);
       irPaso(0);
     });
   }
@@ -203,7 +246,22 @@
     ponerRotulo(def.pasos[k] || '');
     if (M) M.paso(def, k);
     try { temaObj.paso(k, pasoSc); } catch (e) { console.error(e); }
+    if (MOVIL) autoAvance(def, k, pasoSc);
     sync();
+  }
+  /* Móvil: los pasos avanzan solos (tocar o deslizar sigue funcionando y reinicia la cuenta).
+     Se para en el último paso y en el laboratorio interactivo; espera mientras la escena está
+     ocupada, si la página no se ve o si se ha bajado a leer «Saber más».
+     def.autoSeg fija los segundos por paso de un tema; si no, depende de lo largo del texto. */
+  function autoAvance(def, k, sc) {
+    if (def.lab || k >= def.pasos.length - 1) return;
+    const txt = (def.pasosMovil || def.pasos)[k] || '';
+    const ms = def.autoSeg ? def.autoSeg * 1000 : Math.min(10000, Math.max(6500, 2500 + txt.length * 65));
+    const intentar = () => {
+      if (ocupado || document.hidden || scrollY > 60) { sc.after(1000, intentar); return; }
+      siguiente();
+    };
+    sc.after(ms, intentar);
   }
   function siguiente() {
     if (modo === 'escaparate') return escaparate(postal + 1, true);
@@ -237,6 +295,7 @@
     if (negro) { e.preventDefault(); ponerNegro(false); return; }
     if (!ayudaEl.hidden && (k === 'Escape' || k === 'h' || k === 'H' || k === '?')) { ayuda(false); return; }
     if (e.repeat && !['ArrowRight', 'ArrowLeft'].includes(k)) return;
+    if (modo === 'tema' && masCtl && masCtl.tecla(k)) { e.preventDefault(); return; }
     if (/^[1-8]$/.test(k)) { abrirTema(+k - 1); return; }
     switch (k) {
       case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': e.preventDefault(); siguiente(); return;
@@ -262,7 +321,7 @@
   stage.addEventListener('click', e => {
     ultimo = Date.now();
     if (negro) { ponerNegro(false); return; }
-    if (e.target.closest('#controles') || e.target.closest('#ayuda')) return;
+    if (e.target.closest('#controles') || e.target.closest('#ayuda') || e.target.closest('a')) return;
     if (modo === 'escaparate') { siguiente(); return; }
     if (modo === 'tema' && !(C.temas[tema] && C.temas[tema].lab)) siguiente();
   });
@@ -348,13 +407,26 @@
     const MV = C.movil || {};
     menuEl.innerHTML = `<header class="m-intro"><h1>${MV.titulo || C.menu.titulo}</h1><p>${MV.sub || ''}</p></header>
       <div class="m-grid">${C.temas.map((t, i) => `<button type="button" class="m-bal${t.destacado ? ' destacada' : ''}" data-i="${i}">
-        <span class="num">${t.tecla}</span><svg viewBox="0 0 120 120" aria-hidden="true">${ICO.MENU[t.icono]}</svg><span class="tit">${t.corto}</span></button>`).join('')}</div>`;
+        <span class="num">${t.tecla}</span><svg viewBox="0 0 120 120" aria-hidden="true">${ICO.MENU[t.icono]}</svg><span class="tit">${t.corto}</span>${t.desc ? `<span class="desc">${t.desc}</span>` : ''}</button>`).join('')}</div>`;
     menuEl.addEventListener('click', e => { const b = e.target.closest('.m-bal'); if (b) abrirTema(+b.dataset.i); });
     $('mVolver').addEventListener('click', menu);
     $('mVolver').setAttribute('aria-label', MV.volver || 'Temas');
     $('mAnt').addEventListener('click', anterior);
     sig.addEventListener('click', siguiente);
     $('mGira').textContent = MV.gira || '';
+    $('mGiro').querySelector('span').textContent = MV.giraFuerte || MV.gira || '';
+    const masEl = $('mMas'), masAviso = $('mMasAviso');
+    masAviso.querySelector('span').textContent = MV.saberMas || 'Saber más';
+    masAviso.addEventListener('click', () => masEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    /* Contenido ampliado del tema: «mas» (texto) y «experimentos» (tarjetas con enlace) */
+    function htmlMasMovil(def) {
+      let h = htmlMas(def.mas);
+      if (def.experimentos) h += `<h2>${def.titulo}</h2><div class="m-exps">${def.experimentos.map(e => `<a class="m-exp" href="${def.url}#${e.id}" target="_blank" rel="noopener">
+          <span class="soc">${e.socio}</span><span class="tit">${e.titulo}</span><span class="res">${e.resumen}</span>
+          ${e.dato ? `<span class="dato">${e.dato}</span>` : ''}<span class="ir">${def.leer || 'Leer'} ↗</span></a>`).join('')}</div>
+        ${def.fuente ? `<p class="m-fuente">${def.fuente}</p>` : ''}`;
+      return h;
+    }
     /* deslizar a izquierda/derecha sobre el tema = siguiente/anterior */
     let x0 = null, y0 = 0;
     const zona = $('mTema');
@@ -376,6 +448,10 @@
         titulo.innerHTML = `<b>${def.tecla}</b><span>${def.titulo}</span>`;
         letra.textContent = def.letraPequena ? C.letraPequena : def.lab ? C.lab.aviso : '';
         estadoEl.textContent = ''; estadoEl.className = '';
+        document.body.classList.toggle('m-girar', !!def.girar);
+        const mas = htmlMasMovil(def);
+        masEl.innerHTML = mas;
+        document.body.classList.toggle('m-con-mas', !!mas);
         scrollTo(0, 0);
         requestAnimationFrame(escalar);
       },

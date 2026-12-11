@@ -74,10 +74,11 @@
         <div class="postal-sub aparece sombra" data-alto="120">${C.cifras.subtitulo}</div>
       </div>
       ${G.map((g, i) => `<div class="cifra-golpe aparece g${i}">
+        ${g.intro ? `<div class="intro" data-alto="90">${g.intro}</div>` : ''}
         ${g.antes ? `<span class="antes" data-ancho="1500">${g.antes}</span>` : ''}
         <div class="despues aparece" data-ancho="1640">${numerica(g) ? g.desde + ' %' : fin(g)}</div>
         <div class="que" data-alto="150">${g.etiqueta}</div><div class="socio">${g.socio}</div></div>`).join('')}
-      <div class="tres aparece">${G.map(g => `<div><div class="n" data-ancho="440">${fin(g)}</div><div class="q" data-alto="200">${g.etiqueta}</div><div class="s">${g.socio}</div></div>`).join('')}</div>
+      <div class="tres aparece">${G.map(g => `<div><div class="n" data-ancho="440">${fin(g)}</div><div class="q" data-alto="200">${g.intro || g.etiqueta}</div><div class="s">${g.socio}</div></div>`).join('')}</div>
       ${C.cifras.letraPequena ? `<div class="letra">${C.cifras.letraPequena}</div>` : ''}`;
     encajarTodo(root);
     const [tit, pil] = root.querySelectorAll('.postal-bloque > div');
@@ -177,19 +178,19 @@
   let vuelta = 0;
   function fronteras(root, sc, api) {
     const F = C.fronteras;
-    const xs = [354, 622, 890, 1158, 1426], Y = 640, core = [890, 900];
+    const xs = [318, 604, 890, 1176, 1462], Y = 562, MB = 716, core = [890, 855];   /* MB: borde inferior de la mesa, donde llegan los cables */
     const fallo = [3, 1, 4][vuelta++ % 3];
     root.innerHTML = `<div class="postal-arriba">
         <div class="t-xl" data-alto="125"></div>
         <div class="postal-sub2 aparece" data-alto="140">${F.sub}</div>
       </div>
       <svg class="lleno planta" viewBox="0 0 1920 1080">
-        <rect class="pl-sala" x="140" y="470" width="1500" height="560" rx="44"/>
-        <rect class="pl-mesa" x="220" y="545" width="1340" height="190" rx="28"/>
-        <g class="pl-cables">${xs.map(x => `<path class="pl-cable" d="${curvaD(core, [x, Y + 132], { alto: 40 })}"/>`).join('')}</g>
+        <rect class="pl-sala" x="140" y="420" width="1500" height="565" rx="44"/>
+        <rect class="pl-mesa" x="175" y="458" width="1430" height="258" rx="28"/>
+        <g class="pl-cables">${xs.map(x => `<path class="pl-cable" d="${curvaD(core, [x, MB], { alto: 40 })}"/>`).join('')}</g>
         ${F.puestos.map((p, i) => `<g class="pl-puesto oculto" transform="translate(${xs[i]} ${Y})"><rect class="pl-base" x="-72" y="-72" width="144" height="144" rx="26"/><g class="pl-ico">${ICONOS_PLANTA[p.k] || ''}</g></g>`).join('')}
-        ${F.puestos.map((p, i) => `<text class="pl-nombre oculto" x="${xs[i]}" y="${Y + 112}" text-anchor="middle">${p.nombre}</text>`).join('')}
-        <circle class="pl-muestra oculto" r="15" cx="${xs[0] - 130}" cy="${Y}"/>
+        ${F.puestos.map((p, i) => `<text class="pl-nombre oculto" x="${xs[i]}" y="${Y + 116}" text-anchor="middle">${p.nombre}</text>`).join('')}
+        <circle class="pl-muestra oculto" r="15" cx="${xs[0] - 110}" cy="${Y}"/>
         ${ICO.nucleo(core[0], core[1], 44, 'pl-nuc oculto')}
         <g class="pulsos"></g>
       </svg>`;
@@ -199,7 +200,7 @@
     const puestos = Array.from(root.querySelectorAll('.pl-puesto')), nombres = Array.from(root.querySelectorAll('.pl-nombre'));
     const muestra = root.querySelector('.pl-muestra'), nuc = root.querySelector('.pl-nuc');
     const cables = Array.from(root.querySelectorAll('.pl-cable')), gP = root.querySelector('.pulsos');
-    const m = { x: xs[0] - 130 };
+    const m = { x: xs[0] - 110 };
     const putM = () => muestra.setAttribute('cx', m.x.toFixed(1));
     sc.after(40000, api.fin);
     sc.run(async () => {
@@ -214,21 +215,21 @@
       muestra.classList.remove('oculto');
       for (let i = 0; i < 5; i++) {
         const p = puestos[i];
-        await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 520 });
+        await pulso(sc, gP, core, [xs[i], MB], { alto: 40, dur: 520 });
         await tween(sc, m, { x: xs[i] }, 700, ease.inOut, putM);
         p.classList.add('activa');
         if (i === fallo) {
           await sc.wait(800);
           p.classList.add('mal'); nuc.classList.add('piensa');
           await sc.wait(1300);
-          for (let k = 0; k < 3; k++) await pulso(sc, gP, core, [xs[i], Y + 132], { alto: 40, dur: 420 });
+          for (let k = 0; k < 3; k++) await pulso(sc, gP, core, [xs[i], MB], { alto: 40, dur: 420 });
           p.classList.remove('mal'); p.classList.add('bien'); nuc.classList.remove('piensa');
           await sc.wait(1400);
         } else await sc.wait(1200);
-        pulso(sc, gP, [xs[i], Y + 132], core, { alto: 40, dur: 520, vuelta: true });
+        pulso(sc, gP, [xs[i], MB], core, { alto: 40, dur: 520, vuelta: true });
         p.classList.remove('activa'); p.classList.add('hecho');
       }
-      await tween(sc, m, { x: xs[4] + 130 }, 700, ease.inOut, putM);
+      await tween(sc, m, { x: xs[4] + 110 }, 700, ease.inOut, putM);
       muestra.classList.add('oculto');
       await sc.wait(2600);
       api.fin();

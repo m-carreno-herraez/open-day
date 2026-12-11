@@ -5,10 +5,23 @@
    ========================================================================== */
 window.CONTENIDO = {
 
-  /* Huecos pendientes (tema 8). Sustituye el texto entre corchetes. */
+  /* Tema 8: mensaje principal y puntos que salen en pantalla (si un texto empieza por «[», sale como hueco pendiente) */
   pendientes: {
-    mensaje: '[MENSAJE APROBADO SOBRE LO QUE ESTAMOS HACIENDO]',
-    contacto: '[CONTACTO]'
+    mensaje: 'Conectamos tu laboratorio a la IA, de forma segura y a escala.',
+    puntos: [
+      'Integración con tus equipos y sistemas actuales',
+      'Validación y seguridad para entornos regulados',
+      'De un laboratorio a toda tu red'
+    ],
+    contacto: 'Alejandro Vázquez Delgado · alejandro.a.vazquez@accenture.com'
+  },
+
+  /* Ficha de contacto del tema 8. Si la foto no existe, salen las iniciales. */
+  contacto: {
+    nombre: 'Alejandro Vázquez Delgado',
+    area: 'Supply Chain & Engineering – Labs',
+    email: 'alejandro.a.vazquez@accenture.com',
+    foto: 'img/alejandro-vazquez.png'
   },
 
   letraPequena: 'Resultados comunicados por los socios del piloto de Anthropic. Datos no verificados de forma independiente.',
@@ -35,7 +48,7 @@ window.CONTENIDO = {
     fronteras: {
       titulo: 'La IA cada vez tiene menos fronteras',
       morado: [5, 6],                 /* «menos fronteras» */
-      sub: 'Ahora puede manejar microscopios, robots y brazos mecánicos.',
+      sub: 'Ya controla máquinas de manera completamente autónoma. Faltaba dirigirlos de manera organizada.',
       puestos: [
         { k: 'microscopio', nombre: 'Microscopio' },
         { k: 'pipeteador', nombre: 'Robot de pipeteo' },
@@ -47,29 +60,30 @@ window.CONTENIDO = {
 
     /* Diapositiva 4 · MHS: la IA se enchufa a las máquinas */
     mhs: {
-      titulo: 'MHS: el enchufe universal entre la IA y el laboratorio.',
-      morado: [0],                    /* «MHS:» */
-      letra: 'Model Hardware Standard, un lenguaje común entre la IA y los aparatos.'
+      titulo: 'La solución: MHS, un enchufe universal entre la IA y las máquinas.',
+      morado: [2],                    /* «MHS,» */
+      letra: 'Model Hardware Standard: tú le das el protocolo en lenguaje natural y la IA controla cualquier aparato.'
     },
 
     /* Diapositiva 5 · datos reales (sobre la escena 3D del laboratorio).
-       antes: se tacha · despues: la cifra grande · desde/hasta: cuenta animada · socio: la fuente */
+       intro: frase que sale antes de la cifra (y en el resumen final) · antes: se tacha · despues: la cifra grande
+       desde/hasta: cuenta animada · socio: la fuente */
     cifras: {
       titulo: 'El MHS ya está cambiando la ciencia',
-      subtitulo: 'Datos publicados',
+      subtitulo: 'Resultados del piloto',
       golpes: [
-        { desde: 0, hasta: 90, etiqueta: 'de los fármacos que llegan a ensayos clínicos nunca se aprueban', socio: 'Sun et al., Acta Pharmaceutica Sinica B (2022)' },
-        { antes: '4–5 años', despues: '18 meses', etiqueta: 'para dar con un candidato a fármaco diseñado con IA', socio: 'Insilico Medicine · Nature Biotechnology (2024)' },
-        { antes: '', despues: '200 millones', etiqueta: 'de estructuras de proteínas predichas por AlphaFold, Nobel de Química 2024', socio: 'AlphaFold Protein Structure Database · EMBL-EBI' }
+        { intro: 'Configurar un laboratorio automatizado', antes: '5 semanas', despues: '8 horas', etiqueta: 'con el MHS al mando', socio: 'Carnegie Mellon · piloto del MHS de Anthropic' },
+        { intro: 'Imprevistos durante el experimento', desde: 0, hasta: 100, etiqueta: 'detectados y gestionados por la IA', socio: 'Carnegie Mellon · piloto del MHS de Anthropic' },
+        { intro: 'Fallos corregidos automáticamente', desde: 58, hasta: 99.3, etiqueta: 'frente al 58 % sin IA', socio: 'QuEra · piloto del MHS de Anthropic · 700 pruebas' }
       ],
-      letraPequena: ''
+      letraPequena: 'Datos del piloto MHS comunicados por sus socios.'
     },
 
     /* Diapositiva 6 · cierre */
     accenture: { marca: 'Accenture', linea: 'implementa el MHS a sus clientes', invitacion: 'PREGÚNTANOS' }
   },
 
-  menu: { titulo: '¿Qué te interesa?', sub: 'Señala un tema y te lo cuento' },
+  menu: { titulo: '¿Qué te interesa?', sub: '' },
 
   /* QR del menú: lleva a la versión para móvil (movil.html publicada en GitHub Pages) */
   qr: {
@@ -84,69 +98,123 @@ window.CONTENIDO = {
     titulo: '¿Qué te interesa?',
     sub: 'Toca un tema',
     gira: 'Gira el móvil para verlo en grande',
+    /* aviso destacado en los temas con «girar: true» (caso real y laboratorio) */
+    giraFuerte: 'Gira el móvil: en horizontal se ve mucho mejor',
+    /* temas con «mas»: botón para bajar al contenido ampliado */
+    saberMas: 'Saber más',
     volver: 'Temas'
   },
 
   /* ------------------------------------------------------------------ */
   temas: [
     {
-      tecla: '1', titulo: '¿Qué es un agente de IA?', corto: '¿Qué es un agente de IA?', icono: 'agente', dur: '45 s',
+      tecla: '1', titulo: '¿Qué es un agente de IA?', corto: '¿Qué es un agente de IA?', icono: 'agente', desc: 'IA que ejecuta objetivos de forma autónoma', dur: '45 s',
       pasos: [
-        'Entiende lo que le pides.',
-        'Planifica los pasos.',
-        'Actúa: da órdenes a las máquinas.',
-        'Comprueba el resultado y, si algo falla, lo corrige.',
-        'Entiende, planifica, actúa y comprueba. Una y otra vez.'
+        'Un agente de IA recibe un objetivo en lenguaje natural, sin programar.',
+        'Lo descompone en tareas y decide el orden de ejecución.',
+        'Ejecuta cada tarea operando directamente sistemas y equipos.',
+        'Verifica cada resultado y corrige las desviaciones.',
+        'Interpreta, planifica, ejecuta y verifica, bajo supervisión humana.'
       ],
       notas: [
-        'Un agente no solo contesta: recibe un encargo y lo lleva a cabo.',
-        'Trabaja en cuatro pasos: entiende, planifica, actúa sobre las máquinas y comprueba el resultado.',
-        'Si algo sale mal, lo detecta y lo corrige. Lo importante lo sigue decidiendo una persona.'
+        'Un agente de IA es un sistema que recibe un objetivo y lo lleva a cabo de forma autónoma: decide los pasos, utiliza herramientas y equipos, y evalúa el resultado.',
+        'Se le habla en lenguaje natural: le das el objetivo o el protocolo como se lo darías a un compañero, sin programar.',
+        'A diferencia de un asistente conversacional, no se limita a responder: actúa sobre sistemas reales, desde software hasta instrumentos de laboratorio.',
+        'Trabaja en un ciclo de interpretar, planificar, ejecutar y verificar; ante una desviación, replanifica. Las decisiones críticas siguen requiriendo aprobación humana.'
       ],
       preguntas: [
-        { p: '¿Es lo mismo que un chatbot?', r: 'No. Un chatbot conversa; un agente además actúa: da órdenes a otros sistemas o máquinas y comprueba lo que pasa.' },
-        { p: '¿Piensa por sí mismo?', r: 'Decide los pasos para cumplir tu encargo, pero dentro de los límites que le pones y con una persona al mando.' },
-        { p: '¿Se puede equivocar?', r: 'Sí. Por eso comprueba cada resultado, las paradas de emergencia mandan sobre él y una persona aprueba lo importante.' }
-      ]
+        { p: '¿En qué se diferencia de un chatbot?', r: 'Un chatbot genera respuestas. Un agente, además, ejecuta acciones sobre otros sistemas o equipos y comprueba su efecto.' },
+        { p: '¿Y de la automatización tradicional?', r: 'La automatización tradicional sigue un guion fijo y se detiene ante cualquier imprevisto. Un agente adapta el plan cuando cambian las condiciones.' },
+        { p: '¿Hay que saber programar?', r: 'No. Se le da el objetivo o el protocolo en lenguaje natural, y el agente lo convierte en pasos y en órdenes para cada equipo.' },
+        { p: '¿Toma decisiones por su cuenta?', r: 'Decide cómo cumplir el objetivo, siempre dentro de los límites definidos y con una persona responsable de aprobar lo relevante.' },
+        { p: '¿Puede cometer errores?', r: 'Sí. Por eso verifica cada resultado, las paradas de emergencia prevalecen sobre él y las decisiones críticas requieren aprobación humana.' }
+      ],
+      /* Contenido ampliado: en el puesto se abre con la rueda del ratón o ↓; en el móvil, deslizando hacia abajo */
+      mas: {
+        titulo: 'Agentes de IA',
+        secciones: [
+          { t: '¿Qué es?',
+            p: 'Un agente de IA es un sistema que combina un modelo de lenguaje con herramientas. A partir de un objetivo, razona qué pasos dar, usa esas herramientas para ejecutarlos y revisa el resultado hasta completar la tarea, sin que una persona tenga que indicarle cada paso.' },
+          { t: 'Comunicación con el agente',
+            p: 'En lenguaje natural, como a un compañero. Le das el objetivo o el protocolo, por ejemplo: «Prepara una dilución seriada del compuesto en ocho concentraciones y mide la absorbancia de cada pocillo». El agente lo traduce en pasos y en órdenes para cada máquina, y te pregunta si algo no está claro.' },
+          { t: 'De qué se compone',
+            lista: [
+              ['Modelo', 'Razona, interpreta el objetivo y decide el siguiente paso.'],
+              ['Herramientas', 'Las acciones que puede realizar: consultar el LIMS, mover un brazo robótico, leer un sensor o lanzar un análisis.'],
+              ['Contexto', 'La información de la que parte: protocolos, historial del experimento y estado de cada equipo.'],
+              ['Límites', 'Permisos, rangos seguros de cada máquina, paradas de emergencia y aprobaciones humanas.']
+            ] },
+          { t: 'Diferencias con otros sistemas',
+            lista: [
+              ['Chatbot', 'Responde preguntas, pero no actúa sobre ningún sistema.'],
+              ['Automatización tradicional', 'Ejecuta un guion fijo y se detiene ante cualquier imprevisto.'],
+              ['Agente de IA', 'Persigue un objetivo: actúa, comprueba el resultado y adapta el plan si algo cambia.']
+            ] },
+          { t: 'Un ejemplo en el laboratorio',
+            p: 'Encargo: «Analiza este lote de paracetamol». El agente lee la orden en el LIMS, planifica la pesada, la disolución y la medida, y opera cada equipo. Si detecta que la pipeta se ha quedado sin punta, coloca una nueva y repite el paso. Al final entrega el resultado para que una persona lo apruebe.' },
+          { t: 'Interacción humana',
+            p: 'El agente no sustituye el criterio científico. Trabaja dentro de los permisos que se le conceden, las paradas de emergencia prevalecen sobre él, las decisiones críticas requieren aprobación humana y cada acción queda registrada.' },
+          { t: 'Un caso real',
+            p: 'En el piloto del MHS, Carnegie Mellon provocó seis fallos a propósito: placa ausente, placa girada, lector ocupado, cámara desconectada, equipo inaccesible y parada de emergencia. El sistema los bloqueó todos antes de que se moviera ninguna máquina.' }
+        ]
+      }
     },
     {
-      tecla: '2', titulo: 'El problema', corto: 'El problema', icono: 'problema', dur: '35 s',
+      /* Los 3 primeros pasos son la escena del problema; del 4.º en adelante, la del MHS */
+      tecla: '2', titulo: 'El problema y el MHS', corto: 'El problema y el MHS', icono: 'idea', desc: 'Máquinas aisladas y el estándar que las une', dur: '75 s',
       pasos: [
         'Cada máquina habla su propio idioma.',
         'Conectarlas cuesta semanas o meses de ingeniería.',
-        'Y con cada máquina nueva, vuelta a empezar.'
-      ],
-      notas: [
-        'Cada máquina, de cada fabricante, habla su propio idioma.',
-        'Conectarlas entre sí cuesta semanas o meses de trabajo de ingeniería.',
-        'Y cada máquina nueva obliga a empezar otra vez.'
-      ],
-      preguntas: [
-        { p: '¿No existen ya estándares?', r: 'Sí, como SiLA 2 u OPC UA, y muchos laboratorios los usan. Lo nuevo es un idioma común pensado para que un agente de IA descubra y maneje las máquinas.' },
-        { p: '¿Por qué cuesta tanto?', r: 'Porque hay que escribir y probar a mano un «traductor» para cada máquina, y en un laboratorio regulado, además, validarlo.' }
-      ]
-    },
-    {
-      tecla: '3', titulo: 'La idea', corto: 'La idea', icono: 'idea', dur: '40 s',
-      pasos: [
-        'Un idioma común entre la IA y las máquinas.',
+        'Y con cada máquina nueva, vuelta a empezar.',
+        'La solución: el MHS, un idioma común entre la IA y las máquinas.',
         'El agente descubre qué máquinas hay y qué saben hacer.',
-        'Y las maneja: da órdenes y lee respuestas.',
+        'Tú le das el protocolo en lenguaje natural y él maneja las máquinas.',
         'Lo presentó Anthropic en agosto de 2026. Está en fase de prueba.'
       ],
       notas: [
-        'El MHS (Model Hardware Standard) es un idioma común entre los agentes de IA y las máquinas físicas.',
-        'Con él, el agente descubre qué máquinas hay y qué saben hacer, y las maneja.',
+        'Cada máquina, de cada fabricante, habla su propio idioma. Conectarlas entre sí cuesta semanas o meses de ingeniería.',
+        'Y cada máquina nueva obliga a empezar otra vez.',
+        'La solución es el MHS (Model Hardware Standard): un idioma común entre los agentes de IA y las máquinas físicas.',
+        'Con él, el agente descubre qué máquinas hay y qué saben hacer. Tú solo le das el protocolo en lenguaje natural, como a un compañero, y él lo traduce en órdenes para cada máquina.',
         'Lo presentó Anthropic en agosto de 2026 y está en fase de prueba (research preview).'
       ],
       preguntas: [
+        { p: '¿No existen ya estándares?', r: 'Sí, como SiLA 2 u OPC UA, y muchos laboratorios los usan. Lo nuevo es un idioma común pensado para que un agente de IA descubra y maneje las máquinas.' },
+        { p: '¿Por qué cuesta tanto?', r: 'Porque hay que escribir y probar a mano un «traductor» para cada máquina, y en un laboratorio regulado, además, validarlo.' },
+        { p: '¿Cómo se le dice qué hacer?', r: 'En lenguaje natural: le das el protocolo o el objetivo y el agente lo convierte en órdenes para cada máquina. No hace falta programar.' },
         { p: '¿Qué significa MHS?', r: 'Model Hardware Standard: un estándar para que los modelos de IA trabajen con máquinas físicas.' },
         { p: '¿Ya se puede usar?', r: 'Está en fase de prueba (research preview). Si te interesa, te dejo el contacto y lo vemos.' },
         { p: '¿Qué es Anthropic?', r: 'La empresa que ha presentado el MHS. Accenture tiene una alianza con ella: el Accenture Anthropic Business Group.' }
       ]
     },
     {
-      tecla: '4', titulo: 'El caso real', corto: 'El caso real', icono: 'caso', dur: '90 s', destacado: true, letraPequena: true,
+      /* Los seis experimentos publicados por Anthropic. Cada tarjeta enlaza a su apartado del anuncio (url + '#' + id). */
+      tecla: '3', titulo: 'Más sobre el MHS', corto: 'Más sobre el MHS', icono: 'experimentos', desc: 'Los 6 experimentos publicados del piloto', dur: '30 s', sinRotulo: true,
+      pasos: ['Seis experimentos publicados del piloto del MHS.'],
+      pasosMovil: ['Seis experimentos publicados del piloto. Desliza hacia abajo para leerlos.'],
+      notas: [
+        'Anthropic publicó en agosto de 2026 seis experimentos de los socios del piloto: Genentech, Universidad de Washington, Carnegie Mellon, HHMI Janelia, QuEra y Tetsuwan Scientific.',
+        'Cada tarjeta abre el experimento en la web de Anthropic.',
+        'Los más llamativos: Carnegie Mellon (unas 8 horas frente a varias semanas) y QuEra (99,3 % de éxito en 700 pruebas).'
+      ],
+      preguntas: [
+        { p: '¿Dónde puedo leerlos?', r: 'En el anuncio de Anthropic «Previewing the Model Hardware Standard»: cada experimento tiene su apartado. Desde el móvil, escanea el QR y entra en el tema 3.' },
+        { p: '¿Son datos verificados?', r: 'Los publican los propios socios del piloto en la web de Anthropic. Son pruebas de concepto, no estudios independientes.' }
+      ],
+      url: 'https://www.anthropic.com/news/model-hardware-standard-research-preview',
+      fuente: 'Fuente: Anthropic · «Previewing the Model Hardware Standard» (27 de agosto de 2026)',
+      leer: 'Leer el experimento',
+      experimentos: [
+        { id: 'genentech', socio: 'Genentech', titulo: 'Automatizar un ensayo de proteínas', resumen: 'Prueba de concepto del ensayo BCA coordinando un robot de pipeteo, un brazo robótico y un lector de placas.', dato: '' },
+        { id: 'university-of-washington-baker-and-pinglay-labs', socio: 'Universidad de Washington', titulo: 'Agentes de IA en la mesa del laboratorio', resumen: 'Panel remoto de los instrumentos, una PCR supervisada por un agente y un brazo robótico coordinado con el pipeteador.', dato: '6 instrumentos conectados en menos de una semana' },
+        { id: 'carnegie-mellon-university', socio: 'Carnegie Mellon', titulo: 'Curvas dosis-respuesta automatizadas', resumen: 'Un agente coordina pipeteador, lector de placas, brazo robótico y cámaras repartidos en tres ordenadores incompatibles.', dato: '≈ 8 horas frente a varias semanas' },
+        { id: 'hhmi-janelia', socio: 'HHMI Janelia', titulo: 'Microscopía más rápida', resumen: 'Unifica un equipo de microscopía que dependía de siete programas de distintos fabricantes.', dato: 'De 7 pasos a 1 clic para empezar un experimento' },
+        { id: 'quera-computing', socio: 'QuEra Computing', titulo: 'Láseres de un ordenador cuántico', resumen: 'El agente crea un controlador que recupera el ajuste del láser sin intervención humana.', dato: '99,3 % de éxito en 700 pruebas' },
+        { id: 'tetsuwan-scientific', socio: 'Tetsuwan Scientific', titulo: 'PCR para medir la contaminación', resumen: 'Integra el MHS en su laboratorio automatizado para estudiar la contaminación del arroyo San Pedro (California).', dato: '' }
+      ]
+    },
+    {
+      tecla: '4', titulo: 'El caso real', corto: 'El caso real', icono: 'caso', desc: 'Resultados del piloto en Carnegie Mellon', dur: '90 s', letraPequena: true, girar: true, autoSeg: 9,
       pasos: [
         'Un experimento real en Carnegie Mellon.',
         'Cuatro instrumentos funcionando en unas 8 horas, no en semanas.',
@@ -168,7 +236,7 @@ window.CONTENIDO = {
       ]
     },
     {
-      tecla: '5', titulo: 'Un laboratorio farmacéutico en acción', corto: 'Un laboratorio en acción', icono: 'laboratorio', dur: '60-90 s', lab: true,
+      tecla: '5', titulo: 'Un laboratorio farmacéutico en acción', corto: 'Un laboratorio en acción', icono: 'laboratorio', desc: 'Simulación interactiva con gestión de incidencias', dur: '60-90 s', lab: true, girar: true,
       pasos: ['Clic en una máquina: provoca un fallo.'],
       pasosMovil: ['Toca una máquina para provocar un fallo.'],
       notas: [
@@ -183,7 +251,7 @@ window.CONTENIDO = {
       ]
     },
     {
-      tecla: '6', titulo: '¿Y la seguridad?', corto: '¿Y la seguridad?', icono: 'seguridad', dur: '45 s',
+      tecla: '6', titulo: '¿Y la seguridad?', corto: '¿Y la seguridad?', icono: 'seguridad', desc: 'Control humano y trazabilidad completa', dur: '45 s',
       pasos: [
         'La persona sigue al mando.',
         'Las paradas de emergencia mandan sobre la IA.',
@@ -203,7 +271,7 @@ window.CONTENIDO = {
       ]
     },
     {
-      tecla: '7', titulo: 'Por qué Accenture', corto: 'Por qué Accenture', icono: 'accenture', dur: '40 s',
+      tecla: '7', titulo: 'Por qué Accenture', corto: 'Por qué Accenture', icono: 'accenture', desc: 'Sector regulado y alianza con Anthropic', dur: '40 s',
       pasos: [
         'Conocemos los laboratorios y la calidad en ciencias de la vida.',
         'Alianza con Anthropic: el Accenture Anthropic Business Group, desde diciembre de 2025.',
@@ -220,20 +288,20 @@ window.CONTENIDO = {
       preguntas: [
         { p: '¿Tengo que cambiar mis máquinas o mi LIMS?', r: 'No es la idea: nos integramos con lo que ya tienes, sin atarte a una única tecnología.' },
         { p: '¿Cuánto cuesta?', r: 'Depende de cada laboratorio. Lo mejor es hablarlo con calma: te dejo el contacto.' },
-        { p: '¿Ya lo estáis haciendo?', r: 'Usa solo el mensaje aprobado del tema 8.' }
+        { p: '¿Ya lo estáis haciendo?', r: 'Responde con el mensaje del tema 8. Sin nombres de clientes ni cifras.' }
       ]
     },
     {
-      tecla: '8', titulo: 'Lo que estamos haciendo', corto: 'Qué hacemos · Contacto', icono: 'contacto', dur: '20 s',
-      pasos: ['Pregúntame.'],
+      tecla: '8', titulo: 'Contacto', corto: 'Contacto', icono: 'contacto', desc: 'Nuestra propuesta y cómo hablar con nosotros', dur: '20 s',
+      pasos: ['Contáctanos.'],
       notas: [
-        'Cuenta solo el mensaje aprobado (está en la pantalla).',
-        'Si le interesa para su laboratorio: que escanee el QR o te deje su contacto.',
+        'Cuenta el mensaje de la pantalla: conectamos el laboratorio a la IA, con seguridad y a escala.',
+        'Si le interesa para su laboratorio: que apunte el email de la pantalla o te deje su contacto.',
         'Cierra con una invitación: «Pregúntame lo que quieras».'
       ],
       preguntas: [
-        { p: '¿Ya lo tenéis funcionando en algún cliente?', r: 'Responde solo con el mensaje aprobado. Sin nombres de clientes ni cifras.' },
-        { p: '¿Con quién hablo después?', r: 'El contacto de la pantalla (o el QR).' }
+        { p: '¿Ya lo tenéis funcionando en algún cliente?', r: 'Responde con el mensaje de la pantalla. Sin nombres de clientes ni cifras.' },
+        { p: '¿Con quién hablo después?', r: 'Con Alejandro Vázquez Delgado, de Supply Chain & Engineering – Labs. Sus datos están en la pantalla.' }
       ]
     }
   ],

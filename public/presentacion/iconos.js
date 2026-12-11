@@ -156,6 +156,9 @@
     seguridad: `<g class="mi"><path class="mi-l" d="M60 10 L100 24 V56 Q100 92 60 110 Q20 92 20 56 V24 Z"/><path class="mi-acc-l" d="M40 60 l14 14 l28 -30"/></g>`,
     accenture: `<g class="mi"><rect class="mi-f" x="12" y="50" width="18" height="58" rx="5"/><rect class="mi-f" x="38" y="34" width="18" height="74" rx="5"/>
       <rect class="mi-acc" x="64" y="20" width="18" height="88" rx="5"/><rect class="mi-f" x="90" y="42" width="18" height="66" rx="5"/></g>`,
+    experimentos: `<g class="mi"><rect class="mi-l" x="12" y="10" width="66" height="88" rx="10"/>
+      <rect class="mi-f" x="26" y="28" width="38" height="8" rx="4"/><rect class="mi-f" x="26" y="46" width="38" height="8" rx="4"/><rect class="mi-f" x="26" y="64" width="22" height="8" rx="4"/>
+      <circle class="mi-acc" cx="88" cy="88" r="25"/><path d="M79 97 L97 79 M84 79 H97 V92" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`,
     contacto: `<g class="mi"><path class="mi-l" d="M14 20 h92 a10 10 0 0 1 10 10 v50 a10 10 0 0 1 -10 10 h-50 l-20 18 v-18 h-22 a10 10 0 0 1 -10 -10 v-50 a10 10 0 0 1 10 -10z"/>
       <text class="mi-txt" x="60" y="72" text-anchor="middle">?</text></g>`
   };
