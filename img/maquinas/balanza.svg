@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Balanza analítica: ilustración propia (sin marcas de terceros) -->
+  <defs>
+    <linearGradient id="bFrente" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3ea"/></linearGradient>
+    <linearGradient id="bLado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd4dd"/><stop offset="1" stop-color="#b3b9c5"/></linearGradient>
+    <linearGradient id="bArriba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#e3e7ee"/></linearGradient>
+    <linearGradient id="bPlato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset=".55" stop-color="#b9bfca"/><stop offset="1" stop-color="#e6e9ee"/></linearGradient>
+    <linearGradient id="bLcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe6d8"/><stop offset="1" stop-color="#47c3b3"/></linearGradient>
+    <linearGradient id="bCristal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9efff" stop-opacity=".22"/><stop offset="1" stop-color="#bfe0f5" stop-opacity=".08"/></linearGradient>
+    <radialGradient id="bSombra"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <ellipse cx="255" cy="418" rx="210" ry="34" fill="url(#bSombra)"/>
+
+  <!-- cámara de cristal: cara trasera -->
+  <polygon points="170,283 405,283 405,93 170,93" fill="url(#bCristal)" stroke="#e8f5ff" stroke-opacity=".55" stroke-width="2.5"/>
+
+  <!-- base -->
+  <polygon points="70,320 350,320 430,280 150,280" fill="url(#bArriba)"/>
+  <polygon points="350,320 430,280 430,362 350,404" fill="url(#bLado)"/>
+  <path d="M70 320 H350 V404 H70 Z" fill="url(#bFrente)"/>
+  <path d="M70 320 H350" stroke="#ffffff" stroke-width="3"/>
+  <!-- patas -->
+  <rect x="86" y="402" width="34" height="14" rx="4" fill="#2b2d35"/>
+  <rect x="302" y="402" width="34" height="14" rx="4" fill="#2b2d35"/>
+  <rect x="404" y="364" width="22" height="12" rx="4" fill="#2b2d35"/>
+
+  <!-- panel de mando -->
+  <rect x="112" y="336" width="222" height="56" rx="10" fill="#c7ccd5"/>
+  <rect x="180" y="344" width="92" height="38" rx="6" fill="#20343a"/>
+  <rect x="184" y="348" width="84" height="30" rx="4" fill="url(#bLcd)"/>
+  <text x="226" y="370" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#0d3d38">0,6215 g</text>
+  <rect x="124" y="348" width="44" height="14" rx="4" fill="#e2473f"/>
+  <rect x="124" y="368" width="44" height="14" rx="4" fill="#ef8a6a"/>
+  <rect x="282" y="348" width="20" height="14" rx="4" fill="#ef6a52"/>
+  <rect x="306" y="348" width="20" height="14" rx="4" fill="#9aa1ad"/>
+  <rect x="282" y="368" width="20" height="14" rx="4" fill="#9aa1ad"/>
+  <rect x="306" y="368" width="20" height="14" rx="4" fill="#ef6a52"/>
+
+  <!-- plato -->
+  <ellipse cx="252" cy="306" rx="84" ry="21" fill="#2f3139"/>
+  <rect x="244" y="296" width="16" height="12" fill="#8d93a0"/>
+  <ellipse cx="252" cy="298" rx="76" ry="18" fill="url(#bPlato)"/>
+  <ellipse cx="252" cy="296" rx="50" ry="10" fill="#ffffff" opacity=".35"/>
+
+  <!-- muestra en el plato -->
+  <path d="M232 268 h40 l-4 26 a16 5 0 0 1 -32 0 z" fill="#e8f4ff" fill-opacity=".55" stroke="#ffffff" stroke-width="2"/>
+  <ellipse cx="252" cy="268" rx="20" ry="5" fill="#ffffff" fill-opacity=".6" stroke="#ffffff" stroke-width="2"/>
+  <path d="M237 284 h30 l-1 9 a15 4 0 0 1 -28 0 z" fill="#a8dcff" fill-opacity=".55"/>
+
+  <!-- cámara de cristal: lados, frente y techo -->
+  <polygon points="330,315 405,283 405,93 330,125" fill="url(#bCristal)" stroke="#f2f9ff" stroke-opacity=".8" stroke-width="3"/>
+  <polygon points="95,315 170,283 170,93 95,125" fill="url(#bCristal)" stroke="#f2f9ff" stroke-opacity=".65" stroke-width="3"/>
+  <polygon points="95,315 330,315 330,125 95,125" fill="url(#bCristal)" stroke="#ffffff" stroke-opacity=".9" stroke-width="3.5"/>
+  <polygon points="95,125 330,125 405,93 170,93" fill="#ffffff" fill-opacity=".10" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <!-- reflejos -->
+  <path d="M118 150 L176 300" stroke="#ffffff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/>
+  <path d="M140 140 L160 192" stroke="#ffffff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+  <path d="M352 132 L372 250" stroke="#ffffff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+  <!-- tirador de la puerta lateral -->
+  <circle cx="82" cy="196" r="17" fill="#f4f6f9" stroke="#c3c8d1" stroke-width="2"/>
+  <rect x="92" y="188" width="10" height="16" rx="3" fill="#d6dae2"/>
+</svg>
